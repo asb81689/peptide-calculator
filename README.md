@@ -1,0 +1,138 @@
+# Peptide Mixing Helper
+
+A calm, beginner-friendly calculator and walk-through for mixing a peptide vial (reconstitution) and measuring a dose on a U-100 insulin syringe or a standard U-100 pen.
+
+It uses large type, plain words, and a simple three-step flow: enter the vial size, enter the water, enter the dose you were already given. The answer is shown in big letters, like **“Draw to the 25 line on your syringe.”** or **“Dial your pen to 25 units.”**
+
+This tool does **not** choose a dose for you.
+
+Live demo: https://asb81689.github.io/peptide-calculator/
+
+![Screenshot of the Peptide Mixing Helper, showing the three-step form and a large answer that says “Draw to the 5 line on your syringe.”](screenshot.png)
+
+## Features
+
+- Three clear steps, then a large plain-language answer
+- Syringe mode and pen mode
+- Concentration in mg/mL, micrograms (mcg) per unit, liquid volume, and how many doses are in the vial
+- A picture of the syringe fill, or a pen dose window
+- Choice of U-100 1 mL, 0.5 mL, or 0.3 mL syringes, explained in everyday words
+- Optional vial-size presets (Retatrutide, BPC-157, MOTS-c, GHK-Cu, TB-500, KPV, Selank, Thymosin Alpha-1). Presets only fill the milligrams on the label — they are not dosing recommendations
+- mcg / mg toggle
+- Gentle warnings if a draw does not fit the syringe, a dose is larger than the vial, or the amount is under 1 unit
+- Step-by-step illustrated guide: how to mix your peptide
+- Guide for moving mixed peptide into a sterile 3 mL pen cartridge
+- “What you need” checklists for mixing and for cartridge transfer, with links into a “Where to buy” section
+- Example U.S. purchase links for syringe sizes and common supplies (suggestions, not endorsements)
+- A reassuring FAQ for common first-time worries
+- Light and dark mode
+- Last inputs and checklist ticks saved in `localStorage`
+- No build step and no external dependencies — just open the file
+
+## How to use
+
+1. Open `index.html` in any modern browser, or visit the GitHub Pages URL above after enabling Pages on this repo (Settings → Pages → Deploy from branch → `/` on `main`).
+2. Choose **I’ll use a syringe** or **I’ll use a pen**.
+3. Enter the milligrams on the vial label, how many milliliters of water you are adding, and the dose you were told to use.
+4. Read the big answer. For a syringe, draw to that numbered line. For a pen, dial that many units.
+
+There is also a “Show me an example” link that fills in **10 mg + 2 mL of water, 250 mcg dose**. That example is only there so you can see the math. It is not a dose for you.
+
+## How to mix your peptide
+
+These are general steps. Follow the instructions that came with your vial, and ask a doctor or pharmacist if you are unsure.
+
+1. **Wash your hands** with soap and water, and dry them on a clean towel.
+2. **Wipe the tops with alcohol.** Clean the rubber stopper on the peptide vial and on the bacteriostatic water vial. Let the alcohol dry on its own.
+3. **Draw the bacteriostatic water** into a new syringe, checking the line at eye level.
+4. **Let the water run slowly down the side** of the peptide vial, onto the powder. Do not blast it straight at the powder.
+5. **Swirl gently. Never shake.** Roll or swirl the vial until the powder dissolves. Shaking can damage some peptides.
+6. **Label the vial with the date** you mixed it. You can also write how much water you added.
+7. **Put it in the refrigerator** (the fridge, not the freezer, unless your instructions say otherwise). This page will not guess how long a mixed vial stays usable — follow your own instructions or ask a pharmacist.
+
+## Moving mixed peptide into a pen cartridge
+
+This is optional. Using a syringe for each dose is fine.
+
+1. Wash your hands and work on a clean surface. Avoid touching needles, rubber stoppers, and open cartridge ends (sterile technique).
+2. Wipe the cartridge’s rubber stopper, and the mixed vial’s stopper, with alcohol. Let them dry.
+3. Using a sterile 3 mL syringe with a longer needle, slowly transfer the solution into an empty sterile 3 mL cartridge. Do not overfill. If you move the liquid as-is, the strength stays the same. If you add extra water, update the water amount in the calculator.
+4. Get the air out by tapping gently and easing the plunger, following your cartridge and pen instructions.
+5. Load the cartridge into a reusable 3 mL pen that is compatible with those cartridges.
+6. Attach a new pen needle and **prime** the pen (dial a small amount, often 2 units — check the manual — and press until a drop appears). Priming is not your dose.
+7. Dial the units shown by the calculator. It uses a standard U-100 pen scale: **1 unit = 0.01 mL**, the same as a U-100 syringe.
+
+**Pens vary.** On some pens each click is 1 unit; on others a click is a half unit, or the scale is different. Check your pen’s manual, and do not assume clicks and units are the same.
+
+## What you need
+
+**For mixing:** bacteriostatic water, alcohol prep pads, insulin syringes (U-100), labels or a marker, a refrigerator, a sharps container, and gloves (optional).
+
+**For cartridge transfer, also:** a 3 mL syringe with a longer needle, empty sterile 3 mL pen cartridges, a reusable 3 mL pen compatible with those cartridges, and pen needles (a common size is 4–6 mm, 31–32G).
+
+This is a generic parts list, not a recommendation of any brand. The page’s **Where to buy** section has example product pages you can open in a new tab.
+
+## Where to buy
+
+The links below were live U.S. product pages on **Sunday, December 6, 2026, Pacific time**. Prices change. These are suggestions, not endorsements, and not the only places to shop. Check with a pharmacist before you buy. Some pharmacies keep syringes and needles behind the counter, and some states ask for an ID or a prescription. In California, adults 18 and older can usually buy syringes without a prescription.
+
+All of the insulin syringes listed here are **EasyTouch U-100, 31-gauge, 5/16 inch (8 mm) needles, boxes of 100**.
+
+### 1 mL syringe (numbers go up to 100)
+
+- [EasyTouch 1 mL, HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-1cc-5-16-100ct) (in stock; free shipping may be available — check the cart)
+- [EasyTouch 1 mL, Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831165-BX100) (one-time box, in stock)
+
+### 0.5 mL syringe (numbers go up to 50)
+
+- [EasyTouch 0.5 mL, HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-5cc-5-16-100ct) (in stock)
+- [EasyTouch 0.5 mL, Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831565-BX100) (one-time box, in stock)
+
+### 0.3 mL syringe (numbers go up to 30)
+
+- [EasyTouch 0.3 mL, HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-3cc-5-16-100ct) (in stock)
+- [EasyTouch 0.3 mL, Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831365-BX100) (one-time box, in stock)
+
+### Other supplies
+
+- Alcohol prep pads: [EasyTouch 200 count, HealthWarehouse, $8.90](https://www.healthwarehouse.com/easytouchr-alcohol-prep-pads-spun-lace-200ct) (in stock)
+- 3 mL transfer syringe with a longer needle: [BD/Embecta 3 mL Luer-Lok with 23G × 1" needle, box of 100, HealthWarehouse, $42.95](https://www.healthwarehouse.com/bd-syringe-23-gauge-3cc-1-needle-100-count) (in stock; a pharmacist may be able to sell a smaller quantity)
+- Pen needles: [EasyTouch 32G × 4 mm, box of 100, HealthWarehouse, $29.30](https://www.healthwarehouse.com/easytouch-pen-needle-32-gauge-5-32-100ct) (in stock; confirm they fit your pen)
+- Sharps container: [Alcedo 1-quart, Amazon, $6.95](https://www.amazon.com/dp/B0BFJW6X41) (in stock, sold by Alcedo Health, shipped by Amazon)
+- Sharps container (pharmacy option): [BD/Embecta 1.4-quart collector, HealthWarehouse, $11.54](https://www.healthwarehouse.com/bd-embecta-305557-sharps-collector-1-4qt-red) (in stock)
+
+**Bacteriostatic water:** I did not find it sold over the counter on mainstream U.S. sites such as Amazon, Walmart, CVS, or Walgreens. In the U.S. it is typically a prescription item. Ask a doctor or pharmacist. This project does not link unofficial sellers.
+
+**Empty 3 mL pen cartridges and a reusable 3 mL pen:** I could not confirm a reliable product page at a major U.S. pharmacy, with a clear U.S. dollar price. If you want to use a pen, ask a pharmacist to help you match a pen, cartridges, and needles that fit each other. Using a syringe for each dose is also a complete option.
+
+## Formulas
+
+All syringes and the pen mode in this calculator use the U-100 scale, so **100 units = 1 mL**, and **1 unit = 0.01 mL**.
+
+```
+concentration (mg/mL) = peptide (mg) ÷ water (mL)
+mcg per unit          = (peptide (mg) × 1000) ÷ (water (mL) × 100)
+units to draw or dial = dose (mcg) ÷ mcg per unit
+volume (mL)           = units ÷ 100
+doses per vial        = (peptide (mg) × 1000) ÷ dose (mcg)
+```
+
+If the dose is entered in mg, it is converted first: `dose (mcg) = dose (mg) × 1000`.
+
+**Example** (for checking the math only — not a recommended dose): 10 mg peptide + 2 mL water, 250 mcg dose
+
+- Concentration = 5 mg/mL (5,000 mcg/mL)
+- mcg per unit = 50
+- Units to draw or dial = 5 (0.05 mL)
+- Doses per vial = 40
+- Plain-language answer: “Draw to the 5 line on your syringe.”
+
+## Disclaimer
+
+This calculator and these guides are for informational math and general technique only. They are not medical advice, a dosing guide, or a substitute for professional care. Peptide use can carry risks. Confirm vial labels, reconstitution instructions, and any dose with a qualified doctor or pharmacist. Do not use these results to diagnose, treat, or choose a dose.
+
+## License
+
+MIT License © 2026 Aaron Brown
+
+Built with Grok Bot
