@@ -24,6 +24,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - Gentle warnings if a draw does not fit the syringe, a dose is larger than the vial, or the amount is under 1 unit
 - Step-by-step illustrated guide: how to mix your peptide
 - Guide for moving mixed peptide into a sterile 3 mL pen cartridge
+- A “Choosing a pen” section with Aaron’s Research Pen V4 and V4 Plastique recommendations, including a simple comparison
 - “What you need” checklists for mixing and for cartridge transfer, with links into a “Where to buy” section
 - Example U.S. purchase links for syringe sizes and common supplies (suggestions, not endorsements)
 - A reassuring FAQ for common first-time worries
@@ -77,7 +78,7 @@ This is optional. Using a syringe for each dose is fine.
 2. Wipe the cartridge’s rubber stopper, and the mixed vial’s stopper, with alcohol. Let them dry.
 3. Using a sterile 3 mL syringe with a longer needle, slowly transfer the solution into an empty sterile 3 mL cartridge. Do not overfill. If you move the liquid as-is, the strength stays the same. If you add extra water, update the water amount in the calculator.
 4. Get the air out by tapping gently and easing the plunger, following your cartridge and pen instructions.
-5. Load the cartridge into a reusable 3 mL pen that is compatible with those cartridges.
+5. Load the cartridge into a reusable 3 mL pen that is compatible with those cartridges. See **Choosing a pen** on the page for Aaron’s recommendations.
 6. Attach a new pen needle and **prime** the pen (dial a small amount, often 2 units — check the manual — and press until a drop appears). Priming is not your dose.
 7. Dial the units shown by the calculator. It uses a standard U-100 pen scale: **1 unit = 0.01 mL**, the same as a U-100 syringe.
 
@@ -126,7 +127,12 @@ All of the insulin syringes listed here are **EasyTouch U-100, 31-gauge, 5/16 in
 - FDA-approved Hospira / Pfizer prescription option: [Henry Schein, Pfizer Injectables 30 mL, 25/package, NDC 0409-3977-03](https://www.henryschein.com/us-en/medical/p/pharmacy/rx/sterile-water-inj-bact-mdv/1047765). That page requires a prescription or state license and does not show a public price. A local pharmacist may be able to special-order a single vial.
 
 
-**Empty 3 mL pen cartridges and a reusable 3 mL pen:** I could not confirm a reliable product page at a major U.S. pharmacy, with a clear U.S. dollar price. If you want to use a pen, ask a pharmacist to help you match a pen, cartridges, and needles that fit each other. Using a syringe for each dose is also a complete option.
+**Reusable 3 mL pens (Aaron’s recommendation):** See the page section *Choosing a pen*. Both Peptide Critic pages were live and in stock on Sunday, December 6, 2026, Pacific time. Prices change. Both listings are marked for research use only, not for human or veterinary use.
+
+- [Research Pen V4, $24.99 per pen](https://peptidecritic.com/store/research-peptide-pen-v4-black): standard 3 mL cartridges; 8 colors (Black, Blue, Green, Bronze, Silver, Gold, Red, Rose Gold); concealed needle tip. Aaron’s first suggestion. He notes leftover liquid can remain in the cartridge.
+- [V4 Plastique Research Pen, $23.99 per pen](https://peptidecritic.com/store/v4-plastique-research-pen): one color (Black). Aaron’s next-best choice if you want the pen to dispense nearly everything out of the cartridge; you lose the hidden needle tip.
+
+**Empty 3 mL pen cartridges:** I still could not confirm a major U.S. pharmacy listing with a clear U.S. dollar price. Match the cartridge to the pen (these pens are sold for 3 mL cartridges). Using a syringe for each dose is also a complete option.
 
 ## Formulas
 
