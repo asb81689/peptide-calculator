@@ -799,12 +799,85 @@
       font-weight: 700;
       border-radius: 12px;
       padding: 10px 14px;
+      min-height: 48px;
       cursor: pointer;
     }
     .copy-label-btn:hover { border-color: var(--accent); }
     .copy-label-btn:focus { outline: none; box-shadow: 0 0 0 4px var(--accent-dim); }
-    .label-name-field { margin: 10px 0 0; max-width: 320px; }
     .sample-label-wrap { margin: 14px 0 16px; }
+    .example-label-kicker {
+      margin: 0 0 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .label-editor {
+      width: min(100%, 400px);
+      display: grid;
+      gap: 10px;
+      padding: 14px 16px 14px;
+    }
+    .label-editor .label-field label {
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+    .label-editor input[type="text"],
+    .label-editor textarea {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      background: #fff;
+      color: #111;
+      font: inherit;
+      font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.12rem;
+      padding: 8px 10px;
+    }
+    .label-editor #labelLineName {
+      font-weight: 800;
+      font-size: 1.22rem;
+    }
+    .label-editor textarea {
+      resize: vertical;
+      min-height: 64px;
+      line-height: 1.4;
+    }
+    .label-editor input[type="text"]:focus,
+    .label-editor textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-dim);
+    }
+    .dose-on-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0 0;
+      font-weight: 650;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .dose-on-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      flex: none;
+    }
+    #labelCopyFallback {
+      width: min(100%, 400px);
+      min-height: 96px;
+      margin-top: 8px;
+      font: inherit;
+      font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+      font-size: 1.05rem;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: var(--bg-input);
+      color: var(--text);
+    }
 
     .hidden { display: none !important; }
 
@@ -1011,16 +1084,41 @@
 
       <div class="your-label-block" id="yourLabelBlock" data-feature="your-label">
         <h3>Your label</h3>
-        <p class="help" style="margin-bottom:0">This is built from what you entered above. You can copy it and print it, or write it by hand. See <a class="buy-link" href="#labeling">Label your vial or pen</a>.</p>
-        <div class="field label-name-field">
-          <label class="field-label" for="labelName">Name on the label (optional)</label>
-          <input id="labelName" type="text" maxlength="40" placeholder="Peptide" autocomplete="off" />
+        <p class="help" style="margin-bottom:0">This is built from the peptide, vial size, water, and dose you entered above. You can type or edit any line, even if you did not use the drop-downs. See <a class="buy-link" href="#labeling">Label your vial or pen</a>.</p>
+        <div class="printed-label label-editor" id="printedLabel">
+          <div class="label-field">
+            <label class="field-label" for="labelLineName">Name</label>
+            <input id="labelLineName" type="text" maxlength="40" placeholder="Peptide" autocomplete="off" />
+          </div>
+          <div class="label-field">
+            <label class="field-label" for="labelLineSize">Vial size</label>
+            <input id="labelLineSize" type="text" maxlength="40" placeholder="__mg Vial" autocomplete="off" />
+          </div>
+          <div class="label-field">
+            <label class="field-label" for="labelLineStrength">Strength</label>
+            <textarea id="labelLineStrength" rows="2" maxlength="80" placeholder="__ units = 1mg" autocomplete="off"></textarea>
+          </div>
+          <div class="label-field">
+            <label class="field-label" for="labelLineFilled">Filled date</label>
+            <input id="labelLineFilled" type="text" maxlength="40" placeholder="Filled: xx/xx/xx" autocomplete="off" />
+          </div>
+          <div class="label-field" id="labelDoseField" hidden>
+            <label class="field-label" for="labelLineDose">Dose</label>
+            <input id="labelLineDose" type="text" maxlength="60" placeholder="Dose: 250mcg = 5 units" autocomplete="off" />
+          </div>
         </div>
+        <label class="dose-on-label" for="addDoseToLabel">
+          <input type="checkbox" id="addDoseToLabel" />
+          <span>Add my dose to the label</span>
+        </label>
+        <p class="help">This line only converts the numbers you already entered in step 3. It is not a dose recommendation and not medical advice.</p>
         <div class="printed-label-row">
-          <div class="printed-label is-empty" id="printedLabel">Fill in the vial size and the water to see your label.</div>
-          <button type="button" class="copy-label-btn" id="copyLabelBtn" disabled>Copy label text</button>
+          <button type="button" class="copy-label-btn" id="copyLabelBtn">Copy label text</button>
+          <button type="button" class="copy-label-btn" id="resetLabelBtn">Reset to calculator values</button>
         </div>
-        <p class="help" id="copyLabelStatus" hidden></p>
+        <p class="help">Tap Copy, open your label maker app (like NIIMBOT), tap the text box, and choose Paste.</p>
+        <p class="help" id="copyLabelStatus" hidden aria-live="polite"></p>
+        <textarea id="labelCopyFallback" hidden readonly rows="6" aria-label="Label text to copy"></textarea>
       </div>
     </section>
 
@@ -1201,7 +1299,8 @@
     <section class="card" id="labeling" data-feature="label-your-vial" aria-labelledby="labeling-heading">
       <h2 id="labeling-heading">Label your vial or pen</h2>
       <p class="section-intro">A simple label helps you tell peptides apart, know the strength, and track the fill date so you can keep an eye on freshness. You can write it by hand, or print it with a small label maker. This is just a memory aid, not medical advice and not an expiration date.</p>
-      <p>Here is an example of how a label can look:</p>
+      <p class="example-label-kicker">Example label</p>
+      <p>This is only an example. Your own label is built from your numbers in the calculator above.</p>
       <div class="sample-label-wrap">
         <div class="printed-label" aria-label="Example label">
           <div class="pl-name">KPV</div>
@@ -1210,8 +1309,8 @@
           <div>Filled: xx/xx/xx</div>
         </div>
       </div>
-      <p>In this example, a 10 mg vial was mixed with 1 mL of water, so 10 units equal 1 mg. Put today’s date on the last line when you fill it. If you use a pen, the second line can say “Pen” instead of “Vial.”</p>
-      <p>The calculator above can fill in a <a class="buy-link" href="#yourLabelBlock">Your label</a> from the name, vial size, and water you entered, and you can copy the text. Aaron’s optional label maker is in <a class="buy-link" href="#buy-optional">Where to buy</a>.</p>
+      <p>In this example, a 10 mg vial was mixed with 1 mL of water, so 10 units equal 1 mg. Put today’s date on the filled-date line when you fill it.</p>
+      <p>Your own label is built from your numbers in the calculator above. Open <a class="buy-link" href="#yourLabelBlock">Your label</a> to see it update and to edit or copy the wording. Aaron’s optional label maker is in <a class="buy-link" href="#buy-optional">Where to buy</a>.</p>
     </section>
 
     <section class="card" id="syringe-filter" data-feature="syringe-filter-guide" aria-labelledby="filter-heading">
@@ -1597,8 +1696,18 @@
       const peptideEl = document.getElementById("peptideMg");
       const waterEl = document.getElementById("waterMl");
       const doseEl = document.getElementById("dose");
-      const labelNameEl = document.getElementById("labelName");
+      const labelLineName = document.getElementById("labelLineName");
+      const labelLineSize = document.getElementById("labelLineSize");
+      const labelLineStrength = document.getElementById("labelLineStrength");
+      const labelLineFilled = document.getElementById("labelLineFilled");
+      const labelLineDose = document.getElementById("labelLineDose");
+      const labelDoseField = document.getElementById("labelDoseField");
+      const addDoseToLabelEl = document.getElementById("addDoseToLabel");
+      const resetLabelBtn = document.getElementById("resetLabelBtn");
+      const labelCopyFallback = document.getElementById("labelCopyFallback");
       const printedLabelEl = document.getElementById("printedLabel");
+      var labelDirty = { name: false, size: false, strength: false, filled: false, dose: false };
+      var addDoseUserSet = false;
       const copyLabelBtn = document.getElementById("copyLabelBtn");
       const copyLabelStatus = document.getElementById("copyLabelStatus");
       const peptideSelect = document.getElementById("peptideSelect");
@@ -1957,27 +2066,49 @@
         return formatLabelUnits(unitsPerMg / 10) + " = 100mcg";
       }
 
-      function buildLabel(name, vialMg, waterMl, device, filledDate) {
+      function formatDoseAmount(doseValue, unit) {
+        var amount = formatNum(doseValue, 4);
+        return amount + (unit === "mg" ? "mg" : "mcg");
+      }
+
+      function buildDoseLine(vialMg, waterMl, doseValue, unit) {
+        var doseMg = unit === "mg" ? doseValue : doseValue / 1000;
+        var units = (doseMg * waterMl * 100) / vialMg;
+        return "Dose: " + formatDoseAmount(doseValue, unit || "mcg") + " = " + formatLabelUnits(units);
+      }
+
+      function buildLabel(name, vialMg, waterMl, device, filledDate, doseValue, doseUnit) {
         name = (name && String(name).trim()) || "Peptide";
-        var container = "Vial";
-        var sizeLine = formatNum(vialMg, 2) + "mg " + container;
-        var unitsPerMg = (waterMl * 100) / vialMg;
+        var vialOk = isFinite(Number(vialMg)) && Number(vialMg) > 0;
+        var waterOk = isFinite(Number(waterMl)) && Number(waterMl) > 0;
+        var sizeLine = vialOk ? formatNum(Number(vialMg), 2) + "mg Vial" : "__mg Vial";
         var strength = [];
-        var isWhole = Math.abs(unitsPerMg - Math.round(unitsPerMg)) < 0.05;
-        if (isWhole) {
-          strength.push(formatLabelUnits(Math.round(unitsPerMg)) + " = 1mg");
+        if (vialOk && waterOk) {
+          var unitsPerMg = (Number(waterMl) * 100) / Number(vialMg);
+          var isWhole = Math.abs(unitsPerMg - Math.round(unitsPerMg)) < 0.05;
+          if (isWhole) {
+            strength.push(formatLabelUnits(Math.round(unitsPerMg)) + " = 1mg");
+          } else {
+            strength.push(formatLabelUnits(unitsPerMg) + " = 1mg");
+            var mcgLine = niceMcgStrengthLine(unitsPerMg);
+            if (mcgLine) strength.push(mcgLine);
+          }
         } else {
-          strength.push(formatLabelUnits(unitsPerMg) + " = 1mg");
-          var mcgLine = niceMcgStrengthLine(unitsPerMg);
-          if (mcgLine) strength.push(mcgLine);
+          strength.push("__ units = 1mg");
         }
         var filledLine = "Filled: " + formatFilledDate(filledDate);
+        var doseOk = isFinite(Number(doseValue)) && Number(doseValue) > 0;
+        var doseLine = "";
+        if (vialOk && waterOk && doseOk) {
+          doseLine = buildDoseLine(Number(vialMg), Number(waterMl), Number(doseValue), doseUnit || "mcg");
+        }
         var lines = [name, sizeLine].concat(strength).concat([filledLine]);
         return {
           name: name,
           sizeLine: sizeLine,
           strengthLines: strength,
           filledLine: filledLine,
+          doseLine: doseLine,
           lines: lines,
           text: lines.join("\n")
         };
@@ -2101,38 +2232,75 @@
       }
 
 
-      function labelPeptideName() {
-        var typed = labelNameEl && labelNameEl.value ? labelNameEl.value.trim() : "";
-        if (typed) return typed;
+      function defaultLabelName() {
         var pep = findPeptide(peptideSelect.value);
         if (pep) return pep.name;
         return "Peptide";
       }
 
-      function updateYourLabel(peptide, water) {
-        if (!printedLabelEl) return;
-        if (!peptide || !peptide.ok || !water || !water.ok) {
-          printedLabelEl.className = "printed-label is-empty";
-          printedLabelEl.textContent = "Fill in the vial size and the water to see your label.";
-          if (copyLabelBtn) {
-            copyLabelBtn.disabled = true;
-            copyLabelBtn.removeAttribute("data-label-text");
-          }
-          return;
+      function calculatorLabel(peptide, water, dose) {
+        return buildLabel(
+          defaultLabelName(),
+          peptide && peptide.ok ? peptide.value : null,
+          water && water.ok ? water.value : null,
+          device,
+          new Date(),
+          dose && dose.ok ? dose.value : null,
+          doseUnit
+        );
+      }
+
+      function setLabelField(el, value, key) {
+        if (!el || labelDirty[key]) return;
+        if (el.value !== value) el.value = value;
+      }
+
+      function syncDoseLineVisibility(label) {
+        var canDose = !!(label && label.doseLine);
+        if (addDoseToLabelEl && !addDoseUserSet) {
+          addDoseToLabelEl.checked = canDose;
         }
-        var label = buildLabel(labelPeptideName(), peptide.value, water.value, device);
-        printedLabelEl.className = "printed-label";
-        printedLabelEl.innerHTML = "";
-        label.lines.forEach(function (line, idx) {
-          var div = document.createElement("div");
-          if (idx === 0) div.className = "pl-name";
-          div.textContent = line;
-          printedLabelEl.appendChild(div);
-        });
-        if (copyLabelBtn) {
-          copyLabelBtn.disabled = false;
-          copyLabelBtn.setAttribute("data-label-text", label.text);
+        var show = !!(addDoseToLabelEl && addDoseToLabelEl.checked && (canDose || labelDirty.dose));
+        if (labelDoseField) labelDoseField.hidden = !show;
+        if (show && label) setLabelField(labelLineDose, label.doseLine || "", "dose");
+      }
+
+      function currentLabelText() {
+        var parts = [
+          (labelLineName && labelLineName.value.trim()) || "Peptide",
+          labelLineSize ? labelLineSize.value.trim() : "",
+          labelLineStrength ? labelLineStrength.value.trim() : "",
+          labelLineFilled ? labelLineFilled.value.trim() : ""
+        ];
+        if (addDoseToLabelEl && addDoseToLabelEl.checked && labelLineDose) {
+          var doseLine = labelLineDose.value.trim();
+          if (doseLine) parts.push(doseLine);
         }
+        return parts.filter(function (part, idx) {
+          return idx === 0 || part;
+        }).join("\n");
+      }
+
+      function updateYourLabel(peptide, water, dose) {
+        if (!labelLineName && !labelLineSize) return;
+        var label = calculatorLabel(peptide, water, dose);
+        setLabelField(labelLineName, label.name, "name");
+        setLabelField(labelLineSize, label.sizeLine, "size");
+        setLabelField(labelLineStrength, label.strengthLines.join("\n"), "strength");
+        setLabelField(labelLineFilled, label.filledLine, "filled");
+        syncDoseLineVisibility(label);
+      }
+
+      function resetLabelToCalculator() {
+        labelDirty = { name: false, size: false, strength: false, filled: false, dose: false };
+        addDoseUserSet = false;
+        if (labelCopyFallback) labelCopyFallback.hidden = true;
+        if (copyLabelStatus) {
+          copyLabelStatus.hidden = true;
+          copyLabelStatus.textContent = "";
+        }
+        updateYourLabel(parsePositive(peptideEl), parsePositive(waterEl), parsePositive(doseEl));
+        save();
       }
 
       function render() {
@@ -2144,7 +2312,7 @@
         peptideEl.classList.toggle("invalid", !peptide.ok && !peptide.empty);
         waterEl.classList.toggle("invalid", !water.ok && !water.empty);
         doseEl.classList.toggle("invalid", !dose.ok && !dose.empty);
-        updateYourLabel(peptide, water);
+        updateYourLabel(peptide, water, dose);
 
         out.caption.textContent = syringe.label;
         drawMarks(syringe.capacity, syringe.major, syringe.mid);
@@ -2232,7 +2400,9 @@
           device: device,
           peptideId: peptideSelect.value,
           vialSize: vialSizeSelect.value,
-          labelName: labelNameEl ? labelNameEl.value : "",
+          labelName: labelLineName ? labelLineName.value : "",
+          addDoseToLabel: addDoseToLabelEl ? !!addDoseToLabelEl.checked : false,
+          addDoseUserSet: addDoseUserSet,
           theme: document.documentElement.getAttribute("data-theme")
         };
       }
@@ -2291,21 +2461,26 @@
           fillSizeSelect(findPeptide(saved.peptideId), saved.vialSize || "");
           if (saved.peptideMg != null) syncSizeToTypedMg();
         }
-        if (labelNameEl && saved.labelName) labelNameEl.value = saved.labelName;
-        else if (labelNameEl && saved.peptideId && findPeptide(saved.peptideId) && !saved.labelName) {
-          labelNameEl.value = findPeptide(saved.peptideId).name;
+        if (labelLineName && saved.labelName) {
+          labelLineName.value = saved.labelName;
+          var savedPep = findPeptide(saved.peptideId || (peptideSelect && peptideSelect.value));
+          if (!savedPep || saved.labelName !== savedPep.name) labelDirty.name = true;
+        }
+        if (addDoseToLabelEl && saved.addDoseUserSet) {
+          addDoseUserSet = true;
+          addDoseToLabelEl.checked = !!saved.addDoseToLabel;
         }
       }
 
       peptideSelect.addEventListener("change", function () {
         var pep = findPeptide(peptideSelect.value);
         fillSizeSelect(pep, "");
-        if (labelNameEl && pep) labelNameEl.value = pep.name;
         render();
       });
       vialSizeSelect.addEventListener("change", function () {
         var val = vialSizeSelect.value;
         if (val && val !== "other") peptideEl.value = val;
+        if (val === "other") peptideEl.focus();
         render();
       });
 
@@ -2335,37 +2510,55 @@
         document.getElementById("answerCard").scrollIntoView({ behavior: "smooth", block: "center" });
       });
 
-      if (labelNameEl) {
-        ["input", "change"].forEach(function (evt) {
-          labelNameEl.addEventListener(evt, render);
+      function markLabelDirty(key) {
+        return function () {
+          labelDirty[key] = true;
+          save();
+        };
+      }
+      if (labelLineName) labelLineName.addEventListener("input", markLabelDirty("name"));
+      if (labelLineSize) labelLineSize.addEventListener("input", markLabelDirty("size"));
+      if (labelLineStrength) labelLineStrength.addEventListener("input", markLabelDirty("strength"));
+      if (labelLineFilled) labelLineFilled.addEventListener("input", markLabelDirty("filled"));
+      if (labelLineDose) labelLineDose.addEventListener("input", markLabelDirty("dose"));
+      if (addDoseToLabelEl) {
+        addDoseToLabelEl.addEventListener("change", function () {
+          addDoseUserSet = true;
+          updateYourLabel(parsePositive(peptideEl), parsePositive(waterEl), parsePositive(doseEl));
+          save();
         });
       }
+      if (resetLabelBtn) resetLabelBtn.addEventListener("click", resetLabelToCalculator);
       if (copyLabelBtn) {
         copyLabelBtn.addEventListener("click", function () {
-          var text = copyLabelBtn.getAttribute("data-label-text") || "";
+          var text = currentLabelText();
           if (!text || !copyLabelStatus) return;
-          function done(ok) {
+          function showCopied() {
+            if (labelCopyFallback) labelCopyFallback.hidden = true;
             copyLabelStatus.hidden = false;
-            copyLabelStatus.textContent = ok
-              ? "Copied. You can paste it into your label app."
-              : "Copy did not work. You can select the label text and copy it yourself.";
+            copyLabelStatus.textContent = "Copied!";
           }
           function fallback() {
             try {
-              var ta = document.createElement("textarea");
-              ta.value = text;
-              ta.setAttribute("readonly", "");
-              ta.style.position = "fixed";
-              ta.style.left = "-9999px";
-              document.body.appendChild(ta);
-              ta.select();
-              var ok = document.execCommand("copy");
-              document.body.removeChild(ta);
-              done(ok);
-            } catch (err) { done(false); }
+              if (!labelCopyFallback) throw new Error("no fallback");
+              labelCopyFallback.value = text;
+              labelCopyFallback.hidden = false;
+              labelCopyFallback.focus();
+              labelCopyFallback.select();
+              var ok = false;
+              try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+              if (ok) showCopied();
+              else {
+                copyLabelStatus.hidden = false;
+                copyLabelStatus.textContent = "The label text is selected. Copy it yourself.";
+              }
+            } catch (err) {
+              copyLabelStatus.hidden = false;
+              copyLabelStatus.textContent = "Copy did not work. You can select the label text and copy it yourself.";
+            }
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () { done(true); }).catch(fallback);
+            navigator.clipboard.writeText(text).then(showCopied).catch(fallback);
           } else {
             fallback();
           }
@@ -2393,6 +2586,7 @@
         friendlyPen: friendlyPen,
         doseEntryHint: doseEntryHint,
         buildLabel: buildLabel,
+        buildDoseLine: buildDoseLine,
         formatFilledDate: formatFilledDate
       };
     })();

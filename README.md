@@ -27,7 +27,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - A “Choosing a pen” section with Aaron’s Research Pen V4 and V4 Plastique recommendations, including a simple comparison
 - A plain-English guide to using a 0.22 micron syringe filter (optional but recommended), plus Aaron’s Amazon picks for transfer supplies
 - A storage tip to keep mixed peptides in the fridge and out of light
-- A “Label your vial or pen” section with a sample label, plus a live “Your label” built from the calculator inputs and a Copy label text button
+- A “Label your vial or pen” section with a clearly marked example label, plus a live, editable “Your label” that fills from the peptide and vial drop-downs (and from numbers you type yourself), an optional dose-conversion line, a Reset button, and Copy label text
 - “What you need” checklists for mixing and for cartridge transfer, with links into a “Where to buy” section
 - Example U.S. purchase links for syringe sizes and common supplies (suggestions, not endorsements)
 - A reassuring FAQ for common first-time worries
@@ -71,7 +71,7 @@ These are general steps. Follow the instructions that came with your vial, and a
 4. **Optional but recommended: use a syringe filter.** After drawing the water, twist a 0.22 micron sterile filter onto the Luer-lock syringe, put the needle on the other end of the filter, and push the water through into the vial. Use one new filter per transfer, and do not pull liquid backward through it. See **Using a syringe filter** on the page.
 5. **Let the water run slowly down the side** of the peptide vial, onto the powder. Do not blast it straight at the powder.
 6. **Swirl gently. Never shake.** Roll or swirl the vial until the powder dissolves. Shaking can damage some peptides.
-7. **Label the vial with the date** you mixed it. See **Label your vial or pen** on the page for a sample, and use **Your label** in the calculator to copy the wording (name, vial or pen size, units per 1 mg, and the fill date).
+7. **Label the vial with the date** you mixed it. See **Label your vial or pen** on the page for an example, and use **Your label** in the calculator to copy or edit the wording (name, vial size, units per 1 mg, the fill date, and an optional dose line).
 8. **Put it in the refrigerator** (the fridge, not the freezer, unless your instructions say otherwise). Keep mixed (reconstituted) peptides out of light. If you leave the mixed peptide in a vial, keep the vial in its box or another dark container. This page will not guess how long a mixed vial stays usable — follow your own instructions or ask a pharmacist.
 
 ## Moving mixed peptide into a pen cartridge
