@@ -375,6 +375,22 @@
       background: var(--bg-soft);
     }
     .pen-pick { margin: 0 0 22px; }
+    ol.filter-steps { margin: 0 0 14px; padding-left: 1.3em; }
+    ol.filter-steps li { margin: 0 0 8px; }
+    .storage-tip {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--accent-dim, #dcefec);
+      border: 1px solid var(--line);
+    }
+    .storage-tip-icon { flex: 0 0 48px; width: 48px; height: 48px; }
+    .storage-tip-icon svg { width: 48px; height: 48px; display: block; }
+    .storage-tip strong { display: block; margin: 0 0 4px; }
+    .storage-tip p { margin: 0; color: var(--text-soft); }
     .pen-pick h3 { margin: 0 0 8px; font-size: 1.18rem; }
 
 
@@ -791,6 +807,7 @@
       <a href="#calculator">Calculator</a>
       <a href="#supplies">What you need</a>
       <a href="#mix">How to mix</a>
+      <a href="#syringe-filter">Syringe filters</a>
       <a href="#pen">Using a pen</a>
       <a href="#choosing-a-pen">Choosing a pen</a>
       <a href="#faq">Common questions</a>
@@ -961,26 +978,32 @@
       <h3 class="group-title">For mixing the vial</h3>
       <ul class="checklist" id="mixList">
         <li><label><input type="checkbox" data-key="bac-water" /><span>Bacteriostatic water (sterile water with a preservative)</span></label><p class="help"><a class="buy-link" href="#bac-water">What bacteriostatic water is, and how Hospira compares</a>. <a class="buy-link" href="#buy-bac">Where to buy</a>.</p></li>
-        <li><label><input type="checkbox" data-key="alcohol" /><span>Alcohol prep pads, for wiping the rubber tops</span></label><p class="help"><a class="buy-link" href="#buy-alcohol">Where to buy alcohol pads</a></p></li>
+        <li><label><input type="checkbox" data-key="alcohol" /><span>Alcohol prep pads, for wiping the rubber tops</span></label><p class="help"><a class="buy-link" href="#buy-alcohol">Where to buy alcohol pads</a> (includes Aaron’s pick)</p></li>
         <li><label><input type="checkbox" data-key="insulin-syringes" /><span>Insulin syringes (U-100), for mixing and for drawing a dose if you are not using a pen</span></label><p class="help"><a class="buy-link" href="#buy-syringes">Where to buy syringes</a></p></li>
         <li><label><input type="checkbox" data-key="labels" /><span>Labels or a marker, so you can write the date on the vial</span></label></li>
         <li><label><input type="checkbox" data-key="fridge" /><span>A refrigerator (the fridge, not the freezer, unless your instructions say otherwise)</span></label></li>
         <li><label><input type="checkbox" data-key="sharps" /><span>A sharps container, for used needles and syringes</span></label><p class="help"><a class="buy-link" href="#buy-sharps">Where to buy a sharps container</a></p></li>
+        <li><label><input type="checkbox" data-key="syringe-filter" /><span>0.22 micron sterile syringe filters (optional but recommended) and a 3 mL Luer-lock syringe to use with them</span></label><p class="help"><a class="buy-link" href="#syringe-filter">How to use a syringe filter</a>. <a class="buy-link" href="#buy-filter">Where to buy</a>.</p></li>
         <li><label><input type="checkbox" data-key="gloves" /><span>Gloves (optional). Clean hands can be enough if you wash them well.</span></label></li>
       </ul>
 
       <h3 class="group-title">If you will move the mixed peptide into a pen cartridge</h3>
       <ul class="checklist" id="penList">
-        <li><label><input type="checkbox" data-key="transfer-syringe" /><span>A 3 mL syringe with a longer needle, for transferring the liquid</span></label><p class="help"><a class="buy-link" href="#buy-transfer">Where to buy a 3 mL transfer syringe</a></p></li>
-        <li><label><input type="checkbox" data-key="cartridges" /><span>Empty sterile 3 mL pen cartridges</span></label><p class="help"><a class="buy-link" href="#buy-pen-supplies">See the note in Where to buy</a></p></li>
+        <li><label><input type="checkbox" data-key="transfer-syringe" /><span>A 3 mL Luer-lock syringe and a transfer needle, for moving the liquid</span></label><p class="help"><a class="buy-link" href="#buy-transfer">Where to buy transfer syringes and needles</a> (includes Aaron’s picks)</p></li>
+        <li><label><input type="checkbox" data-key="cartridges" /><span>Empty 3 mL pen cartridges</span></label><p class="help"><a class="buy-link" href="#buy-pen-supplies">Where to buy cartridges</a> (includes Aaron’s pick)</p></li>
         <li><label><input type="checkbox" data-key="pen" /><span>A reusable 3 mL pen that is compatible with those cartridges</span></label><p class="help"><a class="buy-link" href="#choosing-a-pen">Choosing a pen</a> (Aaron’s recommendations). <a class="buy-link" href="#buy-pen-supplies">Where to buy</a>.</p></li>
-        <li><label><input type="checkbox" data-key="pen-needles" /><span>Pen needles (a common size is 4–6 mm, 31–32G). Use a new one each time.</span></label><p class="help"><a class="buy-link" href="#buy-pen-needles">Where to buy pen needles</a></p></li>
+        <li><label><input type="checkbox" data-key="pen-needles" /><span>Pen needles (a common size is 4–6 mm, 31–32G). Use a new one each time.</span></label><p class="help"><a class="buy-link" href="#buy-pen-needles">Where to buy pen needles</a> (includes Aaron’s pick)</p></li>
+      </ul>
+
+      <h3 class="group-title">Optional but nice to have</h3>
+      <ul class="checklist" id="optionalList">
+        <li><label><input type="checkbox" data-key="cartridge-holder" /><span>A 3 mL cartridge holder with a 4-slot storage case and a purge / fill station</span></label><p class="help"><a class="buy-link" href="#buy-optional">Where to buy</a> (Aaron’s optional pick)</p></li>
       </ul>
     </section>
 
     <section class="card" id="mix" aria-labelledby="mix-heading">
       <h2 id="mix-heading">How to mix your peptide</h2>
-      <p class="section-intro">This is a general walk-through of mixing the powder with water (sometimes called reconstitution). Follow any instructions that came with your vial, and ask a doctor or pharmacist if a step is unclear. Work on a clean surface, and go slowly.</p>
+      <p class="section-intro">This is a general walk-through of mixing the powder with water (sometimes called reconstitution). Follow any instructions that came with your vial, and ask a doctor or pharmacist if a step is unclear. Work on a clean surface, and go slowly. Aaron also recommends a 0.22 micron syringe filter when you move liquid — see <a class="buy-link" href="#syringe-filter">Using a syringe filter</a>.</p>
       <div class="guide">
         <article class="guide-step">
           <div class="guide-art" aria-hidden="true">
@@ -1025,7 +1048,22 @@
           </div>
           <div>
             <h3>3. Draw the bacteriostatic water</h3>
-            <p>Using a new syringe, draw up the amount of water you planned to use. Check the line at eye level. If your instructions mention injecting a little air into the water vial first, you can follow that. If they don’t, just draw the water carefully.</p>
+            <p>Using a new syringe (a 3 mL Luer-lock syringe works well if you will use a filter), draw up the amount of water you planned to use. Check the line at eye level. If you plan to use a syringe filter, draw a little extra, because a small amount will stay in the filter. If your instructions mention injecting a little air into the water vial first, you can follow that. If they don’t, just draw the water carefully.</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="guide-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none">
+              <rect x="8" y="8" width="56" height="56" rx="16" fill="var(--accent-dim, #dcefec)"/>
+              <rect x="16" y="30" width="18" height="12" rx="2" stroke="#0f7a6f" stroke-width="2.2"/>
+              <rect x="34" y="28" width="10" height="16" rx="3" stroke="#0f7a6f" stroke-width="2.2"/>
+              <path d="M44 36h12" stroke="#0f7a6f" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="40" cy="36" r="2" fill="#0f7a6f"/>
+            </svg>
+          </div>
+          <div>
+            <h3>4. Optional but recommended: use a syringe filter</h3>
+            <p>If you are using a 0.22 micron sterile syringe filter, take the needle off the syringe after you have drawn the water. Twist the filter onto the syringe’s Luer-lock tip, then put the needle on the other end of the filter. You will push the water through the filter in the next step, into the peptide vial. Use a new, sterile filter for this transfer, and do not pull liquid backward through it. See <a class="buy-link" href="#syringe-filter">Using a syringe filter</a> for why this helps and how to push slowly.</p>
           </div>
         </article>
         <article class="guide-step">
@@ -1038,7 +1076,7 @@
             </svg>
           </div>
           <div>
-            <h3>4. Let the water run slowly down the side</h3>
+            <h3>5. Let the water run slowly down the side</h3>
             <p>Push the needle through the center of the peptide vial’s rubber stopper. Aim the tip toward the inside wall of the glass. Push the plunger slowly so the water runs down the side and onto the powder. Try not to blast the stream straight at the powder. Slow is better.</p>
           </div>
         </article>
@@ -1053,7 +1091,7 @@
             </svg>
           </div>
           <div>
-            <h3>5. Swirl gently — never shake</h3>
+            <h3>6. Swirl gently — never shake</h3>
             <p>Take the syringe out. Gently roll or swirl the vial between your hands until the powder dissolves. This can take a few minutes. A little foam or a few bubbles can settle on their own.</p>
             <span class="never">Never shake the vial. Shaking can damage some peptides.</span>
           </div>
@@ -1068,7 +1106,7 @@
             </svg>
           </div>
           <div>
-            <h3>6. Label the vial with the date</h3>
+            <h3>7. Label the vial with the date</h3>
             <p>Write the date you mixed it, and the name if that helps you. You can also write how much water you added, so you do not have to remember later. Place the label where it will not cover important information already on the vial.</p>
           </div>
         </article>
@@ -1083,16 +1121,57 @@
             </svg>
           </div>
           <div>
-            <h3>7. Put it in the refrigerator</h3>
+            <h3>8. Put it in the refrigerator</h3>
             <p>Unless your own instructions say something different, store the mixed vial in the fridge — not the freezer. Keep it away from children and pets. How long a mixed vial stays usable varies, so follow the instructions you were given or ask a pharmacist. This page will not guess an expiration time for you.</p>
+            <aside class="storage-tip" role="note">
+              <div class="storage-tip-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="2" y="2" width="44" height="44" rx="12" fill="var(--bg-elev, #fff)"/>
+                  <circle cx="20" cy="22" r="6" stroke="#0f7a6f" stroke-width="2"/>
+                  <path d="M20 11v3M20 30v3M11 22h3M26 22h3M13.2 15.2l2.1 2.1M24.7 26.7l2.1 2.1M13.2 28.8l2.1-2.1M24.7 17.3l2.1-2.1" stroke="#0f7a6f" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M11 35L35 11" stroke="#b42318" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Keep mixed (reconstituted) peptides out of light.</strong>
+                <p>Store them in the fridge, and keeping them in a pen helps shield them from light every time the fridge is opened and closed. If you leave mixed peptide in a vial, keep the vial in its box or another dark container.</p>
+              </div>
+            </aside>
           </div>
         </article>
       </div>
     </section>
 
+
+    <section class="card" id="syringe-filter" data-feature="syringe-filter-guide" aria-labelledby="filter-heading">
+      <h2 id="filter-heading">Using a syringe filter (optional but recommended)</h2>
+      <p class="section-intro">Aaron recommends a 0.22 micron (0.22 µm) sterile syringe filter when you move bacteriostatic water into a peptide vial, or when you move mixed peptide into a pen cartridge. This is optional, but it is a simple extra safety step. It is not medical advice, and it does not replace clean technique or the instructions that came with your supplies.</p>
+
+      <h3 class="group-title">What it is</h3>
+      <p>A 0.22 micron sterile syringe filter is a small, single-use disc that screws onto a Luer-lock syringe. The membrane inside has very tiny pores. For water-based liquids, a <strong>hydrophilic PES</strong> (or PVDF) membrane is the usual choice. A 0.22 micron “sterilizing-grade” filter is designed to remove bacteria and particles larger than those pores as you push the liquid through. It is not a promise that the finished vial is sterile if other steps were unclean, and these small filters are not typically relied on to remove viruses.</p>
+
+      <h3 class="group-title">When to attach it, and how</h3>
+      <ol class="filter-steps">
+        <li>Draw the liquid into a <strong>Luer-lock</strong> syringe first (water, or already-mixed peptide). Draw a little more than you need.</li>
+        <li>Take the needle off the syringe.</li>
+        <li>Twist the sterile filter onto the syringe’s Luer-lock tip until it is snug.</li>
+        <li>Put a sterile needle onto the <strong>other end</strong> of the filter.</li>
+        <li>Push the liquid slowly and steadily through the filter, into the vial or the pen cartridge. You will feel a little resistance. That is normal.</li>
+      </ol>
+      <p>Use <strong>one new, sterile filter for each transfer</strong>. Do not reuse it. Do not pull liquid backward through the filter — that can damage the membrane and undo the filtering. After you finish, put the used filter and needle in the sharps container.</p>
+
+      <h3 class="group-title">A few practical tips</h3>
+      <p>Push slowly. If you push too hard, the filter can leak or the syringe can pop off. A little liquid stays inside the filter. That leftover is called hold-up volume. For a small 13 mm filter it is usually only a drop or two (often well under 0.05 mL after you push air through); larger 25–33 mm filters can hold around 0.1 mL. That is why you draw slightly extra. If almost nothing comes out, the filter may be on backward, not fully seated, or clogged — stop and start again with a new sterile filter.</p>
+
+      <h3 class="group-title">Why this is a cheap safety step</h3>
+      <p>Aaron’s 10-pack of 0.22 micron filters was <strong>$11.99</strong> as of December 6, 2026, or about <strong>$1.20 each</strong>. A peptide vial usually costs much more than that. Filtering will not fix every problem, but it can reduce the chance that bacteria, loose particles, or tiny bits of rubber from a stopper (sometimes called coring) are pushed into the vial or cartridge. For many people, that small extra cost and the extra minute it takes are worth it. Prices change.</p>
+      <p class="source-note">Sources for the technical points: manufacturer information for sterile hydrophilic PES 0.22 µm syringe filters, including Millipore/Merck Millex PES units (designed for sterile filtration of aqueous solutions, single use, hold-up volume often ≤ 0.1 mL after air is pushed through on 25–33 mm sizes). A 0.22 µm sterilizing-grade filter is the usual laboratory standard for removing bacteria from a liquid, commonly described as retaining <em>Brevundimonas diminuta</em> in filter-validation tests (ASTM F838). This page does not claim that any one brand is a medical device.</p>
+      <p><a class="buy-link" href="#buy-filter">Aaron’s filter pick, and the other transfer supplies he uses</a>.</p>
+    </section>
+
     <section class="card" id="pen" aria-labelledby="pen-heading">
       <h2 id="pen-heading">Moving your mixed peptide into a pen cartridge</h2>
-      <p class="section-intro">Some people move the mixed liquid from the vial into an empty sterile cartridge, then load that cartridge into a reusable pen. This is an extra set of steps, and it only works if your pen and cartridges are meant to go together. If this feels like too much, using a syringe for each dose is perfectly fine. Ask a pharmacist if you want help the first time. For Aaron’s suggestions on which pen to buy, see <a class="buy-link" href="#choosing-a-pen">Choosing a pen</a>.</p>
+      <p class="section-intro">Some people move the mixed liquid from the vial into an empty sterile cartridge, then load that cartridge into a reusable pen. This is an extra set of steps, and it only works if your pen and cartridges are meant to go together. If this feels like too much, using a syringe for each dose is perfectly fine. Ask a pharmacist if you want help the first time. For Aaron’s suggestions on which pen to buy, see <a class="buy-link" href="#choosing-a-pen">Choosing a pen</a>. If you want to use a syringe filter during the transfer, see <a class="buy-link" href="#syringe-filter">Using a syringe filter</a>.</p>
       <div class="guide">
         <article class="guide-step">
           <div class="guide-art" aria-hidden="true">
@@ -1119,7 +1198,7 @@
           </div>
           <div>
             <h3>2. Wipe the cartridge’s rubber stopper</h3>
-            <p>Take a new empty sterile 3 mL cartridge. Wipe the rubber stopper with a fresh alcohol pad and let it dry. Also wipe the rubber stopper of the vial that already has your mixed peptide in it.</p>
+            <p>Take a new empty 3 mL cartridge (see <a class="buy-link" href="#buy-pen-supplies">Aaron’s cartridge pick</a>). Wipe the rubber stopper with a fresh alcohol pad and let it dry. Also wipe the rubber stopper of the vial that already has your mixed peptide in it.</p>
           </div>
         </article>
         <article class="guide-step">
@@ -1132,8 +1211,37 @@
             </svg>
           </div>
           <div>
-            <h3>3. Transfer the liquid slowly</h3>
-            <p>Using a sterile 3 mL syringe with a longer needle, draw the mixed peptide out of the vial. Then push the needle through the cartridge’s rubber stopper and inject the liquid in slowly. Slow filling helps limit bubbles. Do not overfill the cartridge — leave a little room. If you move the liquid as-is, the strength stays the same. If you add extra water, update the water amount in step 2 of the calculator.</p>
+            <h3>3. Draw the mixed peptide</h3>
+            <p>Using a sterile 3 mL Luer-lock syringe and a transfer needle, draw the mixed peptide out of the vial. If you plan to use a syringe filter, draw a little extra, because a small amount will stay in the filter. Check the line at eye level.</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="guide-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none">
+              <rect x="8" y="8" width="56" height="56" rx="16" fill="var(--accent-dim, #dcefec)"/>
+              <rect x="16" y="30" width="18" height="12" rx="2" stroke="#0f7a6f" stroke-width="2.2"/>
+              <rect x="34" y="28" width="10" height="16" rx="3" stroke="#0f7a6f" stroke-width="2.2"/>
+              <path d="M44 36h12" stroke="#0f7a6f" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="40" cy="36" r="2" fill="#0f7a6f"/>
+            </svg>
+          </div>
+          <div>
+            <h3>4. Optional but recommended: attach a syringe filter</h3>
+            <p>Take the needle off the syringe. Twist a new 0.22 micron sterile syringe filter onto the syringe’s Luer-lock tip, then put a sterile needle on the other end of the filter. Use one filter for this transfer only, and do not pull liquid backward through it. See <a class="buy-link" href="#syringe-filter">Using a syringe filter</a> for the full walk-through.</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="guide-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none">
+              <rect x="8" y="8" width="56" height="56" rx="16" fill="var(--accent-dim, #dcefec)"/>
+              <rect x="16" y="26" width="22" height="22" rx="3" stroke="#0f7a6f" stroke-width="2.2"/>
+              <path d="M38 37h16" stroke="#0f7a6f" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M50 33l6 4-6 4" stroke="#0f7a6f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>5. Push the liquid slowly into the cartridge</h3>
+            <p>Push the needle through the cartridge’s rubber stopper and inject the liquid in slowly (through the filter, if you attached one). Slow filling helps limit bubbles. Do not overfill the cartridge — leave a little room. If you move the liquid as-is, the strength stays the same. If you add extra water, update the water amount in step 2 of the calculator.</p>
           </div>
         </article>
         <article class="guide-step">
@@ -1146,7 +1254,7 @@
             </svg>
           </div>
           <div>
-            <h3>4. Get the air out</h3>
+            <h3>6. Get the air out</h3>
             <p>Hold the cartridge with the needle still in, or follow the method in your cartridge and pen instructions. Gently tap so bubbles rise, then push the plunger a little to send air out. Stop when the air is gone and the liquid is at the right fill. Remove the transfer syringe and put it in the sharps container.</p>
           </div>
         </article>
@@ -1160,7 +1268,7 @@
             </svg>
           </div>
           <div>
-            <h3>5. Load the cartridge into the reusable pen</h3>
+            <h3>7. Load the cartridge into the reusable pen</h3>
             <p>Open the pen as the manual shows, place the cartridge in the correct direction, and close it firmly. If it does not sit right, do not force it — check that the cartridge size matches the pen (this guide assumes a 3 mL cartridge and a compatible 3 mL pen). See <a class="buy-link" href="#choosing-a-pen">Choosing a pen</a> for Aaron’s recommendations.</p>
           </div>
         </article>
@@ -1176,7 +1284,7 @@
             </svg>
           </div>
           <div>
-            <h3>6. Attach a new pen needle and prime the pen</h3>
+            <h3>8. Attach a new pen needle and prime the pen</h3>
             <p>Screw or push on a new pen needle. “Priming” means dialing a small amount (often 2 units — check your manual) and pressing the button until a drop appears at the tip. This fills the needle and pushes air out. Prime over a sink or alcohol pad, not into your skin. If no drop appears, follow the manual’s priming steps again.</p>
           </div>
         </article>
@@ -1190,9 +1298,23 @@
             </svg>
           </div>
           <div>
-            <h3>7. Dial the units from the calculator</h3>
+            <h3>9. Dial the units from the calculator</h3>
             <p>Switch the calculator above to “I’ll use a pen.” It will tell you how many pen units equal the dose you entered, using a standard U-100 pen scale: <strong>1 unit = 0.01 mL</strong>. That is the same as a U-100 syringe. Dial that number in the dose window, then inject as your clinician or the pen manual describes.</p>
             <p style="margin-top:8px">Pens vary. On some pens each click is 1 unit. On others, a click is a half unit, or the scale is different. Always check your pen’s manual, and do not assume clicks and units are the same.</p>
+          </div>
+        </article>
+        <article class="guide-step" data-feature="storage-light-tip">
+          <div class="guide-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none">
+              <rect x="8" y="8" width="56" height="56" rx="16" fill="var(--accent-dim, #dcefec)"/>
+              <circle cx="30" cy="32" r="9" stroke="#0f7a6f" stroke-width="2.2"/>
+              <path d="M30 16v5M30 43v5M16 32h5M39 32h5M20 22l3.5 3.5M36.5 38.5L40 42M20 42l3.5-3.5M36.5 25.5L40 22" stroke="#0f7a6f" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 50L52 18" stroke="#b42318" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Keep mixed (reconstituted) peptides out of light</h3>
+            <p>Store them in the fridge, and keeping them in a pen helps shield them from light every time the fridge is opened and closed. If you leave mixed peptide in a vial, keep the vial in its box or another dark container.</p>
           </div>
         </article>
       </div>
@@ -1323,15 +1445,24 @@
       <ul class="buy-list">
         <li id="buy-alcohol">
           <h3>Alcohol prep pads</h3>
-          <p><a class="buy-link" href="https://www.healthwarehouse.com/easytouchr-alcohol-prep-pads-spun-lace-200ct" target="_blank" rel="noopener noreferrer">EasyTouch alcohol prep pads, 70% isopropyl, 200 count — HealthWarehouse, $8.90</a>, in stock. A 200-count box is simply a larger pack of the same kind of pad used to wipe vial tops.</p>
+          <p><strong>Aaron’s pick:</strong> <a class="buy-link" href="https://www.amazon.com/dp/B00KOSP454" target="_blank" rel="noopener noreferrer">CURAD Alcohol Prep Pads, 400 count, medium, 70% isopropyl, thick 1-ply — Amazon, $4.49</a>, in stock, sold by Amazon.com. These are individually wrapped. Prices as of December 6, 2026; prices change.</p>
+          <p>Alternative: <a class="buy-link" href="https://www.healthwarehouse.com/easytouchr-alcohol-prep-pads-spun-lace-200ct" target="_blank" rel="noopener noreferrer">EasyTouch alcohol prep pads, 70% isopropyl, 200 count — HealthWarehouse, $8.90</a>, in stock.</p>
         </li>
         <li id="buy-transfer">
-          <h3>3 mL syringe with a longer needle, for cartridge transfer</h3>
-          <p><a class="buy-link" href="https://www.healthwarehouse.com/bd-syringe-23-gauge-3cc-1-needle-100-count" target="_blank" rel="noopener noreferrer">BD/Embecta 3 mL Luer-Lok syringe with a 23G × 1&quot; needle, box of 100 — HealthWarehouse, $42.95</a>, in stock. The 1-inch needle is longer than an insulin syringe needle, which can help when moving liquid into a cartridge. This is a 100-count box, which is more than most people need for a first transfer. A pharmacist may be able to sell a smaller quantity.</p>
+          <h3>3 mL transfer syringes and needles</h3>
+          <p>These are Aaron’s picks for moving bacteriostatic water and mixed peptide. Prices as of December 6, 2026; prices change. He uses a Luer-lock syringe (no needle in the pack) plus separate Luer-lock tips, which also lets you attach a syringe filter.</p>
+          <p><strong>Aaron’s pick:</strong> <a class="buy-link" href="https://www.amazon.com/dp/B0DHWSPQ4B" target="_blank" rel="noopener noreferrer">ginallt 3 mL Luer-lock syringes without needle, sterile with cap, 50 pack — Amazon, $12.99</a>, in stock, sold by ginallt store and shipped by Amazon.</p>
+          <p><strong>Aaron’s pick:</strong> <a class="buy-link" href="https://www.amazon.com/dp/B0BY1CH11G" target="_blank" rel="noopener noreferrer">TENKAIWICK 29 gauge × 1/2 inch (13 mm) Luer-lock dispensing tips, 150 pack — Amazon, $9.99</a>, in stock. The listing is labeled for industrial and laboratory use only, not for medical use.</p>
+          <p>Alternative: <a class="buy-link" href="https://www.healthwarehouse.com/bd-syringe-23-gauge-3cc-1-needle-100-count" target="_blank" rel="noopener noreferrer">BD/Embecta 3 mL Luer-Lok syringe with a 23G × 1&quot; needle, box of 100 — HealthWarehouse, $42.95</a>, in stock. The 1-inch needle is longer than the 1/2-inch tips above. A pharmacist may be able to sell a smaller quantity.</p>
+        </li>
+        <li id="buy-filter">
+          <h3>0.22 micron syringe filters</h3>
+          <p><strong>Aaron’s pick:</strong> <a class="buy-link" href="https://www.amazon.com/dp/B087FXPH93" target="_blank" rel="noopener noreferrer">Biomed Scientific sterile syringe filters, hydrophilic PES membrane, 0.22 µm pore size, 13 mm diameter, 10 pack — Amazon, $11.99</a>, in stock, sold by Biomed Scientific. That is about $1.20 per filter. Prices as of December 6, 2026; prices change. See <a class="buy-link" href="#syringe-filter">Using a syringe filter</a>.</p>
         </li>
         <li id="buy-pen-needles">
           <h3>Pen needles</h3>
-          <p><a class="buy-link" href="https://www.healthwarehouse.com/easytouch-pen-needle-32-gauge-5-32-100ct" target="_blank" rel="noopener noreferrer">EasyTouch pen needles, 32G × 4 mm (5/32&quot;), box of 100 — HealthWarehouse, $29.30</a>, in stock. These are short, thin needles that fit many reusable pens. Always check that the needle fits your specific pen, and use a new one each time.</p>
+          <p><strong>Aaron’s pick:</strong> <a class="buy-link" href="https://www.amazon.com/dp/B0DL4YCZBZ" target="_blank" rel="noopener noreferrer">GLUCO-CARE pen tips, 32G × 5 mm, ultra-fine, twist-on, 100 count — Amazon, $9.97</a>, in stock, sold by MediVena and shipped by Amazon. Always check that the needle fits your specific pen, and use a new one each time. Prices as of December 6, 2026; prices change.</p>
+          <p>Alternative: <a class="buy-link" href="https://www.healthwarehouse.com/easytouch-pen-needle-32-gauge-5-32-100ct" target="_blank" rel="noopener noreferrer">EasyTouch pen needles, 32G × 4 mm (5/32&quot;), box of 100 — HealthWarehouse, $29.30</a>, in stock.</p>
         </li>
         <li id="buy-sharps">
           <h3>Sharps container</h3>
@@ -1351,7 +1482,11 @@
           <p>For a reusable pen, see <a class="buy-link" href="#choosing-a-pen">Choosing a pen</a> for Aaron’s recommendations. Both of these Peptide Critic pages loaded on Sunday, December 6, 2026, Pacific time, and were in stock. Prices change. Both pages are marked for research use only, not for human or veterinary use.</p>
           <p><a class="buy-link" href="https://peptidecritic.com/store/research-peptide-pen-v4-black" target="_blank" rel="noopener noreferrer">Research Pen V4 — $24.99 per pen</a>, standard 3 mL cartridges, 8 colors (Black, Blue, Green, Bronze, Silver, Gold, Red, Rose Gold).</p>
           <p><a class="buy-link" href="https://peptidecritic.com/store/v4-plastique-research-pen" target="_blank" rel="noopener noreferrer">V4 Plastique Research Pen — $23.99 per pen</a>, one color (Black). The page listed 3 mL glass cartridges for research pens as a related item.</p>
-          <p>I still could not confirm a major U.S. pharmacy listing, with a clear U.S. dollar price, for empty sterile 3 mL pen cartridges. Make sure any cartridge you buy is the size your pen is built for (these pens are sold for 3 mL cartridges). You can also simply use a syringe for each dose — that is a complete option on its own.</p>
+          <p><strong>Aaron’s pick for empty 3 mL cartridges:</strong> <a class="buy-link" href="https://www.amazon.com/dp/B0GX1TKK6S" target="_blank" rel="noopener noreferrer">ZORLIX 30-pack 3 mL peptide pen cartridges, individually wrapped — Amazon, $13.99</a> ($0.47 each), in stock, sold by ZORLIX and shipped by Amazon. The listing describes borosilicate glass cartridges with 11 mm plungers and says they are compatible with V1 and V2 pens. Confirm that they fit your pen before you fill them. Prices as of December 6, 2026; prices change. You can also simply use a syringe for each dose — that is a complete option on its own.</p>
+        </li>
+        <li id="buy-optional">
+          <h3>Optional but nice to have</h3>
+          <p><strong>Aaron’s optional pick:</strong> <a class="buy-link" href="https://www.amazon.com/dp/B0FS13HQJJ" target="_blank" rel="noopener noreferrer">3 mL cartridge holder with purge tower and fill station, 4-slot storage case (Grey) — Amazon, $14.99</a>, in stock, sold by Wushao Shop and shipped by Amazon. The listing is a protective case for 3 mL pen cartridges or vials that measure 12 mm × 64 mm, with a purge / fill station. Cartridges are not included. The page also offers other colors. The seller says it is cold-safe for the refrigerator. Check the cartridge size before you buy. Prices as of December 6, 2026; prices change.</p>
         </li>
       </ul>
       <p class="disclaimer"><strong>Again:</strong> These links are suggestions for informational shopping, not endorsements, and not medical advice. Check with a doctor or pharmacist before you buy or use any of these supplies.</p>
@@ -1365,7 +1500,7 @@
       <details class="faq"><summary>I see a few bubbles. Is that okay?</summary><p>A few small bubbles are usually okay and often settle if you let the vial sit for a minute. You do not need to shake them away. When you draw a dose, you can push a tiny bit of air back out of the syringe. Big pockets of air in a syringe or cartridge should be removed before you inject, as your clinician showed you.</p></details>
       <details class="faq"><summary>It is taking a long time to dissolve.</summary><p>Some powders dissolve quickly, and some take several minutes of gentle swirling. Patience is better than shaking. If it is still cloudy or full of flecks after a reasonable wait, and your product is supposed to be clear, pause and ask a pharmacist. A few products are naturally colored; that does not automatically mean something is wrong, but this page cannot tell you how yours should look.</p></details>
       <details class="faq"><summary>I accidentally shook the vial.</summary><p>Try not to do it again, because shaking can foam or stress some peptides. Let it sit so the foam can settle, then swirl gently from here on. If it looks very foamy, odd, or will not settle, ask a professional before you use it.</p></details>
-      <details class="faq"><summary>How long can I keep it after mixing?</summary><p>It varies, and this page will not invent a number for you. Follow the instructions that came with your vial, keep it in the fridge unless you were told otherwise, and ask a pharmacist if you are unsure. When in doubt, do not use it.</p></details>
+      <details class="faq"><summary>How long can I keep it after mixing?</summary><p>It varies, and this page will not invent a number for you. Follow the instructions that came with your vial, keep it in the fridge unless you were told otherwise, and keep mixed (reconstituted) peptides out of light. A pen helps shield the liquid from light when the fridge is opened. A vial can stay in its box or another dark container. Ask a pharmacist if you are unsure. When in doubt, do not use it.</p></details>
       <details class="faq"><summary>The mixed liquid looks cloudy, or has flecks in it.</summary><p>If it should be clear and it is not, or you see unexpected particles, do not use it until you have checked with a pharmacist or clinician. Better to wait than to guess.</p></details>
       <details class="faq"><summary>I cannot read the tiny lines on the syringe.</summary><p>You are not alone. Use bright light, hold the syringe at eye level, and take your time. A 0.3 mL syringe has more spread-out lines, which some people find easier. A magnifier or a second pair of eyes can help. If the number is still hard to see, ask a pharmacist to show you.</p></details>
       <details class="faq"><summary>Do I need gloves?</summary><p>Gloves are optional. Clean, dry hands and alcohol wipes on the rubber tops matter more. If gloves help you feel calmer, use them.</p></details>
