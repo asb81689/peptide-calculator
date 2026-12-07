@@ -1959,7 +1959,7 @@
 
       function buildLabel(name, vialMg, waterMl, device, filledDate) {
         name = (name && String(name).trim()) || "Peptide";
-        var container = device === "pen" ? "Pen" : "Vial";
+        var container = "Vial";
         var sizeLine = formatNum(vialMg, 2) + "mg " + container;
         var unitsPerMg = (waterMl * 100) / vialMg;
         var strength = [];
