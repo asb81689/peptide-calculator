@@ -26,7 +26,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - Step-by-step illustrated guide: how to mix your peptide
 - Guide for moving mixed peptide into a sterile 3 mL pen cartridge
 - A “Choosing a pen” section with Aaron’s Research Pen V4 and V4 Plastique recommendations, including a simple comparison
-- A plain-English guide to using a 0.22 micron syringe filter (optional but recommended), plus Aaron’s Amazon picks for transfer supplies
+- A plain-English guide to using a 0.22 micron syringe filter (optional but recommended) when moving mixed peptide into a pen cartridge, plus Aaron’s Amazon picks for transfer supplies
 - A storage tip to keep mixed peptides in the fridge and out of light
 - A “Label your vial or pen” section with a clearly marked example label, plus a live printed-style “Your label” preview that fills from the peptide and vial drop-downs (and from numbers you type yourself), an optional dose-conversion line, an Edit label panel, and Copy label text
 - “What you need” checklists for mixing and for cartridge transfer, with links into a “Where to buy” section
@@ -65,16 +65,15 @@ The Peptide menu is grouped by category and sorted alphabetically inside each gr
 
 ## How to mix your peptide
 
-These are general steps. Follow the instructions that came with your vial, and ask a doctor or pharmacist if you are unsure.
+These are general steps. Follow the instructions that came with your vial, and ask a doctor or pharmacist if you are unsure. If you later move the mixed peptide into a pen cartridge, a syringe filter is used at that step — see **Using a syringe filter** on the page.
 
 1. **Wash your hands** with soap and water, and dry them on a clean towel.
 2. **Wipe the tops with alcohol.** Clean the rubber stopper on the peptide vial and on the bacteriostatic water vial. Let the alcohol dry on its own.
-3. **Draw the bacteriostatic water** into a new syringe, checking the line at eye level. If you will use a filter, draw a little extra.
-4. **Optional but recommended: use a syringe filter.** After drawing the water, twist a 0.22 micron sterile filter onto the Luer-lock syringe, put the needle on the other end of the filter, and push the water through into the vial. Use one new filter per transfer, and do not pull liquid backward through it. See **Using a syringe filter** on the page.
-5. **Let the water run slowly down the side** of the peptide vial, onto the powder. Do not blast it straight at the powder.
-6. **Swirl gently. Never shake.** Roll or swirl the vial until the powder dissolves. Shaking can damage some peptides.
-7. **Label the vial with the date** you mixed it. See **Label your vial or pen** on the page for an example, and use **Your label** in the calculator to copy or edit the wording (name, vial size, units per 1 mg, the fill date, and an optional dose line).
-8. **Put it in the refrigerator** (the fridge, not the freezer, unless your instructions say otherwise). Keep mixed (reconstituted) peptides out of light. If you leave the mixed peptide in a vial, keep the vial in its box or another dark container. This page will not guess how long a mixed vial stays usable — follow your own instructions or ask a pharmacist.
+3. **Draw the bacteriostatic water** into a new syringe, checking the line at eye level.
+4. **Let the water run slowly down the side** of the peptide vial, onto the powder. Do not blast it straight at the powder.
+5. **Swirl gently. Never shake.** Roll or swirl the vial until the powder dissolves. Shaking can damage some peptides.
+6. **Label the vial with the date** you mixed it. See **Label your vial or pen** on the page for an example, and use **Your label** in the calculator to copy or edit the wording (name, vial size, units per 1 mg, the fill date, and an optional dose line).
+7. **Put it in the refrigerator** (the fridge, not the freezer, unless your instructions say otherwise). Keep mixed (reconstituted) peptides out of light. If you leave the mixed peptide in a vial, keep the vial in its box or another dark container. This page will not guess how long a mixed vial stays usable — follow your own instructions or ask a pharmacist.
 
 ## Moving mixed peptide into a pen cartridge
 
@@ -94,9 +93,9 @@ This is optional. Using a syringe for each dose is fine.
 
 ## What you need
 
-**For mixing:** bacteriostatic water, alcohol prep pads, insulin syringes (U-100), labels or a marker, a refrigerator, a sharps container, optional 0.22 micron syringe filters with a 3 mL Luer-lock syringe, and gloves (optional).
+**For mixing:** bacteriostatic water, alcohol prep pads, insulin syringes (U-100), labels or a marker, a refrigerator, a sharps container, and gloves (optional).
 
-**For cartridge transfer, also:** a 3 mL Luer-lock syringe and transfer needle, empty 3 mL pen cartridges, a reusable 3 mL pen compatible with those cartridges, and pen needles (a common size is 4–6 mm, 31–32G).
+**For cartridge transfer, also:** a 3 mL Luer-lock syringe and transfer needle, optional 0.22 micron syringe filters (used when the mixed peptide is in the 3 mL syringe and ready to go into the cartridge), empty 3 mL pen cartridges, a reusable 3 mL pen compatible with those cartridges, and pen needles (a common size is 4–6 mm, 31–32G).
 
 **Optional but nice to have:** a 3 mL cartridge holder with a 4-slot storage case and purge / fill station, and a NIIMBOT D110 Bluetooth label maker.
 
