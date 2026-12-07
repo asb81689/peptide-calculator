@@ -34,7 +34,8 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - A reassuring FAQ for common first-time worries
 - Light and dark mode
 - Last inputs and checklist ticks saved in `localStorage`
-- No build step and no external dependencies — just open the file
+- Installable as an app (PWA), with a Home Screen icon and offline use after the first visit
+- No build step and no external dependencies — just open the file, or visit the live site to install it
 
 ## How to use
 
@@ -46,6 +47,16 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 There is also a “Show me an example” link that fills in **10 mg + 2 mL of water, 250 mcg dose**. That example is only there so you can see the math. It is not a dose for you.
 
 You can optionally pick a peptide and a common vial size first. That only fills the milligram box in step 1.
+
+## How to install this app
+
+The live site can be installed on your phone or computer, so it opens like an app and can still be used if you are offline (after you have opened it once).
+
+**On Android, or in Chrome or Edge on a computer:** open [the live site](https://asb81689.github.io/peptide-calculator/). If a button that says **Install this app** appears, tap it and confirm. You can also use the browser menu and choose **Install app** or **Add to Home screen**.
+
+**On an iPhone or iPad:** open the site in Safari (not in a shortcut inside another app). Tap the **Share** button, then tap **Add to Home Screen**.
+
+The install files are `manifest.webmanifest`, `sw.js`, and the PNGs in `icons/`. To regenerate the icons, run `python3 icons/generate-icons.py` from the project folder. Installing and offline use need the site to be served over https (or localhost). Opening the raw `index.html` file from disk will not register the service worker.
 
 ## Adding a peptide
 
