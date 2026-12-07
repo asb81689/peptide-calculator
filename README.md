@@ -2,7 +2,7 @@
 
 A calm, beginner-friendly calculator and walk-through for mixing a peptide vial (reconstitution) and measuring a dose on a U-100 insulin syringe or a standard U-100 pen.
 
-It uses large type, plain words, and a simple three-step flow: enter the vial size, enter the water, enter the dose you were already given. The answer is shown in big letters, like **“Draw to the 25 line on your syringe.”** or **“Dial your pen to 25 units.”**
+It uses large type, plain words, and a simple three-step flow: enter the vial size, enter the water, enter your desired dose. The answer is shown in big letters, like **“Draw to the 25 line on your syringe.”** or **“Dial your pen to 25 units.”**
 
 This tool does **not** choose a dose for you.
 
@@ -17,7 +17,9 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - Concentration in mg/mL, micrograms (mcg) per unit, liquid volume, and how many doses are in the vial
 - A picture of the syringe fill, or a pen dose window
 - Choice of U-100 1 mL, 0.5 mL, or 0.3 mL syringes, explained in everyday words
-- Optional vial-size presets (Retatrutide, BPC-157, MOTS-c, GHK-Cu, TB-500, KPV, Selank, Thymosin Alpha-1). Presets only fill the milligrams on the label — they are not dosing recommendations
+- Optional peptide and vial-size drop-downs (60+ commonly sold research peptides, grouped by category). Choosing a vial size only fills the milligrams on the label — it is not a dosing recommendation
+- A “How to type it” example for mcg doses, plus a gentle warning if a mcg value looks like a decimal or an mg value looks unusually large
+- A plain-English section on bacteriostatic water versus Hospira bacteriostatic water, with example purchase links
 - mcg / mg toggle
 - Gentle warnings if a draw does not fit the syringe, a dose is larger than the vial, or the amount is under 1 unit
 - Step-by-step illustrated guide: how to mix your peptide
@@ -33,10 +35,27 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 
 1. Open `index.html` in any modern browser, or visit the GitHub Pages URL above after enabling Pages on this repo (Settings → Pages → Deploy from branch → `/` on `main`).
 2. Choose **I’ll use a syringe** or **I’ll use a pen**.
-3. Enter the milligrams on the vial label, how many milliliters of water you are adding, and the dose you were told to use.
+3. Enter the milligrams on the vial label, how many milliliters of water you are adding, and your desired dose (the amount you want in each shot).
 4. Read the big answer. For a syringe, draw to that numbered line. For a pen, dial that many units.
 
 There is also a “Show me an example” link that fills in **10 mg + 2 mL of water, 250 mcg dose**. That example is only there so you can see the math. It is not a dose for you.
+
+You can optionally pick a peptide and a common vial size first. That only fills the milligram box in step 1.
+
+## Adding a peptide
+
+The optional drop-downs are built from one JavaScript object in `index.html`, near the top of the script: `PEPTIDE_CATEGORIES` and `PEPTIDES`. To add a peptide, append an object like this:
+
+```js
+{ id: "bpc-157", name: "BPC-157", category: "healing", sizes: [5, 10] }
+```
+
+- `id` should be unique (lowercase, no spaces).
+- `name` is what appears in the Peptide menu.
+- `category` must match a `PEPTIDE_CATEGORIES` id (`healing`, `metabolic`, `gh`, `cognitive`, `bioregulator`, `immune`, `skin`, `sleep`, `sexual`, `longevity`, or `other`).
+- `sizes` is an array of vial-label milligrams only — never doses or water amounts. The menu always includes “Other / type my own.”
+
+The Peptide menu is grouped by category and sorted alphabetically inside each group. After you add an entry, reload the page. No build step is required.
 
 ## How to mix your peptide
 
@@ -101,7 +120,11 @@ All of the insulin syringes listed here are **EasyTouch U-100, 31-gauge, 5/16 in
 - Sharps container: [Alcedo 1-quart, Amazon, $6.95](https://www.amazon.com/dp/B0BFJW6X41) (in stock, sold by Alcedo Health, shipped by Amazon)
 - Sharps container (pharmacy option): [BD/Embecta 1.4-quart collector, HealthWarehouse, $11.54](https://www.healthwarehouse.com/bd-embecta-305557-sharps-collector-1-4qt-red) (in stock)
 
-**Bacteriostatic water:** I did not find it sold over the counter on mainstream U.S. sites such as Amazon, Walmart, CVS, or Walgreens. In the U.S. it is typically a prescription item. Ask a doctor or pharmacist. This project does not link unofficial sellers.
+**Bacteriostatic water:** See the page section *Bacteriostatic water vs. Hospira bacteriostatic water* for a plain-English comparison (Hospira/Pfizer DailyMed label, CDC 28-day opened-vial guidance).
+
+- Aaron’s chosen listing: [Peptide Supply Co. BAC Water](https://www.peptidesupplyco.com/product/bac-water). On Sunday, December 6, 2026, Pacific time, the page showed a **10ml** size at **$10.00** per single vial (3-pack $25, 5-pack $35, 10-pack $45) that was not labeled Hospira, and a size labeled **Hospira 30ml** at **$22.00** per single vial (3-pack $58). The listing is marked research-use-only and “not for human consumption.”
+- FDA-approved Hospira / Pfizer prescription option: [Henry Schein, Pfizer Injectables 30 mL, 25/package, NDC 0409-3977-03](https://www.henryschein.com/us-en/medical/p/pharmacy/rx/sterile-water-inj-bact-mdv/1047765). That page requires a prescription or state license and does not show a public price. A local pharmacist may be able to special-order a single vial.
+
 
 **Empty 3 mL pen cartridges and a reusable 3 mL pen:** I could not confirm a reliable product page at a major U.S. pharmacy, with a clear U.S. dollar price. If you want to use a pen, ask a pharmacist to help you match a pen, cartridges, and needles that fit each other. Using a syringe for each dose is also a complete option.
 

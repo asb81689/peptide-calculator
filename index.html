@@ -255,6 +255,80 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 4px var(--accent-dim);
     }
+
+    .preset-pair { display: grid; gap: 14px; }
+    @media (min-width: 700px) {
+      .preset-pair { grid-template-columns: 1fr 1fr; align-items: end; gap: 16px; }
+    }
+    select:disabled { opacity: 0.72; cursor: not-allowed; }
+    .dose-type-guide {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .dose-type-guide .guide-title {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .dose-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 10px;
+    }
+    .ex {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+    }
+    .ex-bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+      color: var(--text);
+    }
+    .ex-good {
+      background: color-mix(in srgb, #157a3a 14%, var(--bg-elev));
+      border-color: color-mix(in srgb, #157a3a 35%, var(--line));
+      color: var(--text);
+    }
+    .ex-icon { font-size: 1.25rem; line-height: 1; }
+    .ex-bad .ex-icon { color: var(--danger); }
+    .ex-good .ex-icon { color: #157a3a; }
+    [data-theme="dark"] .ex-good .ex-icon { color: #5dce7a; }
+    .dose-type-guide p { margin: 0; color: var(--text-soft); }
+    .dose-entry-warn {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-line);
+      color: var(--text);
+    }
+    .dose-entry-warn p { margin: 0; font-size: 1.05rem; }
+    .dose-entry-warn button {
+      display: inline-block;
+      margin-top: 10px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .dose-entry-warn button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .source-note { margin-top: 16px; font-size: 0.98rem; color: var(--text-soft); }
+
     input.invalid { border-color: var(--danger); box-shadow: 0 0 0 4px var(--danger-bg); }
 
     .step {
@@ -670,6 +744,7 @@
       <a href="#mix">How to mix</a>
       <a href="#pen">Using a pen</a>
       <a href="#faq">Common questions</a>
+      <a href="#bac-water">Bacteriostatic water</a>
       <a href="#buy">Where to buy</a>
     </nav>
 
@@ -683,20 +758,23 @@
         <button type="button" id="modePen" aria-pressed="false">I’ll use a pen<small>A reusable insulin-style pen</small></button>
       </div>
 
-      <div class="field" style="margin-bottom:16px">
-        <label class="field-label" for="preset">Optional: start with a common vial size</label>
-        <select id="preset">
-          <option value="">I’ll type the number myself</option>
-          <option value="10" data-name="Retatrutide">Retatrutide · 10 mg</option>
-          <option value="10" data-name="BPC-157">BPC-157 · 10 mg</option>
-          <option value="10" data-name="MOTS-c">MOTS-c · 10 mg</option>
-          <option value="50" data-name="GHK-Cu">GHK-Cu · 50 mg</option>
-          <option value="10" data-name="TB-500">TB-500 · 10 mg</option>
-          <option value="10" data-name="KPV">KPV · 10 mg</option>
-          <option value="10" data-name="Selank">Selank · 10 mg</option>
-          <option value="10" data-name="Thymosin Alpha-1">Thymosin Alpha-1 · 10 mg</option>
-        </select>
-        <p class="help">This only fills in how many milligrams are in the vial. It is not a dose recommendation.</p>
+      <div class="field" style="margin-bottom:16px" data-feature="peptide-vial-dropdowns">
+        <p class="field-label" id="preset-heading">Optional: start with a common vial size</p>
+        <div class="preset-pair">
+          <div>
+            <label class="field-label" for="peptideSelect">Peptide</label>
+            <select id="peptideSelect" aria-describedby="preset-help">
+              <option value="">I’ll type the milligrams myself</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="vialSizeSelect">Vial size (mg)</label>
+            <select id="vialSizeSelect" aria-describedby="preset-help" disabled>
+              <option value="">Choose a peptide first</option>
+            </select>
+          </div>
+        </div>
+        <p class="help" id="preset-help">This only fills in how many milligrams are in the vial. It is not a dose recommendation. You can still type any number in step 1.</p>
       </div>
 
       <div class="step">
@@ -714,8 +792,9 @@
       </div>
 
       <div class="step">
-        <div class="step-kicker"><span class="step-num">3</span> Enter the dose you were told to use</div>
-        <label class="field-label" for="dose">What dose were you given?</label>
+        <div class="step-kicker"><span class="step-num">3</span> Enter your desired dose</div>
+        <label class="field-label" for="dose">What is your desired dose?</label>
+        <p class="help" style="margin-top:4px;margin-bottom:8px">The amount you want in each shot.</p>
         <div class="dose-row">
           <input id="dose" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter your dose" />
           <div class="toggle" role="group" aria-label="Dose unit">
@@ -723,7 +802,17 @@
             <button type="button" id="unitMg" aria-pressed="false">mg</button>
           </div>
         </div>
-        <p class="help"><strong>mcg</strong> means micrograms, a very small unit of weight. 1,000 mcg = 1 mg. Use the unit that matches what you were told. If you are not sure of the dose, stop here and ask a doctor or pharmacist. This tool will not choose a dose for you.</p>
+        <div class="dose-type-guide" id="doseTypeGuide">
+          <p class="guide-title">How to type it</p>
+          <div class="dose-examples">
+            <span class="ex ex-bad"><span class="ex-icon" aria-hidden="true">✗</span><span>Incorrect: .500</span></span>
+            <span class="ex ex-bad"><span class="ex-icon" aria-hidden="true">✗</span><span>Incorrect: 0.500</span></span>
+            <span class="ex ex-good"><span class="ex-icon" aria-hidden="true">✓</span><span>Correct: 500</span></span>
+          </div>
+          <p>Type whole numbers for mcg. 500 mcg is the same as 0.5 mg.</p>
+        </div>
+        <div class="dose-entry-warn" id="doseEntryWarn" hidden></div>
+        <p class="help"><strong>mcg</strong> means micrograms, a very small unit of weight. 1,000 mcg = 1 mg. Use the unit that matches your desired dose. If you are not sure of the dose, stop here and ask a doctor or pharmacist. This tool will not choose a dose for you.</p>
       </div>
 
       <div class="step" id="syringeStep">
@@ -821,7 +910,7 @@
 
       <h3 class="group-title">For mixing the vial</h3>
       <ul class="checklist" id="mixList">
-        <li><label><input type="checkbox" data-key="bac-water" /><span>Bacteriostatic water (sterile water with a preservative)</span></label><p class="help">I could not find this sold over the counter on a mainstream U.S. site. <a class="buy-link" href="#buy-bac">See the note in Where to buy</a>.</p></li>
+        <li><label><input type="checkbox" data-key="bac-water" /><span>Bacteriostatic water (sterile water with a preservative)</span></label><p class="help"><a class="buy-link" href="#bac-water">What bacteriostatic water is, and how Hospira compares</a>. <a class="buy-link" href="#buy-bac">Where to buy</a>.</p></li>
         <li><label><input type="checkbox" data-key="alcohol" /><span>Alcohol prep pads, for wiping the rubber tops</span></label><p class="help"><a class="buy-link" href="#buy-alcohol">Where to buy alcohol pads</a></p></li>
         <li><label><input type="checkbox" data-key="insulin-syringes" /><span>Insulin syringes (U-100), for mixing and for drawing a dose if you are not using a pen</span></label><p class="help"><a class="buy-link" href="#buy-syringes">Where to buy syringes</a></p></li>
         <li><label><input type="checkbox" data-key="labels" /><span>Labels or a marker, so you can write the date on the vial</span></label></li>
@@ -1060,6 +1149,27 @@
     </section>
 
 
+
+    <section class="card" id="bac-water" aria-labelledby="bac-heading">
+      <h2 id="bac-heading">Bacteriostatic water vs. Hospira bacteriostatic water</h2>
+      <p class="section-intro">This is a plain-English look at what “bac water” is, and how a brand-name Hospira vial differs from many generic research bottles sold online. It is not medical advice, and it is not a recommendation to buy or use any product.</p>
+
+      <h3 class="group-title">What bacteriostatic water is</h3>
+      <p>Bacteriostatic water is sterile water with a small amount of a preservative called benzyl alcohol — <strong>0.9%</strong> (9 mg in each milliliter) in the usual 30 mL Hospira vial. The preservative is meant to limit bacterial growth, so the same vial can be entered more than once. That is why it is sold as a <strong>multiple-dose</strong> vial. It is a diluent (a liquid used to dissolve or thin a medicine). It is not a medicine by itself.</p>
+      <p>The official Hospira label says repeated withdrawals may be made from the vial. The label itself does <strong>not</strong> give a number of days after the first puncture. In U.S. healthcare settings, CDC injection-safety guidance and USP compounding standards generally say to write the date you first puncture a multiple-dose vial and to discard it within <strong>28 days</strong>, unless the manufacturer gives a different date, and never past the expiration date printed on the vial. That 28-day figure is about the opened water vial. It does not tell you how long a mixed peptide stays usable.</p>
+      <p><strong>Not for newborns.</strong> The Hospira label has a boxed warning: this product must not be used in neonates (newborns), because benzyl alcohol has been associated with toxicity in that age group.</p>
+
+      <h3 class="group-title">What “Hospira bacteriostatic water” means</h3>
+      <p>Hospira, Inc. (a Pfizer company) makes an FDA-approved prescription product called <strong>Bacteriostatic Water for Injection, USP</strong>. The common 30 mL plastic fliptop vial is NDC <strong>0409-3977-01</strong> (a tray of 25 is NDC 0409-3977-03). Each milliliter contains 0.9% benzyl alcohol. DailyMed lists it as a human prescription drug (NDA 018802). Vials carry a lot number and an expiration date. As an approved injectable drug product, it is manufactured under pharmaceutical quality standards, including sterility and endotoxin (nonpyrogenic) requirements in its official labeling.</p>
+      <p>A different Hospira product, Bacteriostatic 0.9% Sodium Chloride (sterile saline with the same kind of preservative), uses NDC 0409-1966. That is not the same as bacteriostatic water. Use the liquid your own instructions call for.</p>
+
+      <h3 class="group-title">How that compares with many “research” bac waters</h3>
+      <p>Many bottles sold online as “bac water” or “research bacteriostatic water” are labeled for laboratory or research use only, not as FDA-approved drug products. Quality, sterility, and how closely the preservative matches the labeled strength can vary. A third-party test report, if one is offered, is not the same thing as an approved drug label.</p>
+      <p>Possible advantages of the FDA-approved Hospira product include: it is a known pharmaceutical manufacturer, the official label is public, lots are traceable, and the product is made to injectable-drug standards. Those are reasons some people prefer it. They are not a guarantee of a particular outcome, and a pharmacist is the right person to help you obtain the correct product if a prescription is appropriate.</p>
+
+      <p class="source-note">Sources: the official Hospira/Pfizer label on <a class="buy-link" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=87d6e9dc-fe3b-4593-ac9a-d7493d1959c7" target="_blank" rel="noopener noreferrer">DailyMed</a> (description, 0.9% benzyl alcohol, multiple-dose vial, not for neonates, NDC 0409-3977, NDA 018802); the <a class="buy-link" href="https://www.pfizerhospitalus.com/product/00409-3977-03" target="_blank" rel="noopener noreferrer">Pfizer Hospital product page</a>; and <a class="buy-link" href="https://www.cdc.gov/injection-safety/hcp/clinical-safety/" target="_blank" rel="noopener noreferrer">CDC injection-safety guidance</a> on dating and discarding opened multiple-dose vials (the 28-day figure).</p>
+    </section>
+
     <section class="card" id="buy" aria-labelledby="buy-heading">
       <h2 id="buy-heading">Where to buy</h2>
       <p class="section-intro">These are example product pages so you can see one or two real options for each item. They are suggestions, not endorsements, and they are not the only places to shop. A local pharmacist can help you pick a size, and can tell you whether your state has any special rules. Some pharmacies keep syringes and needles behind the counter, and some states ask for an ID or a prescription. Prices below are what the pages showed on Sunday, December 6, 2026, Pacific time. Prices change, and shipping is extra unless the store says otherwise. Links open in a new tab.</p>
@@ -1107,7 +1217,11 @@
         </li>
         <li id="buy-bac">
           <h3>Bacteriostatic water</h3>
-          <p>I looked for bacteriostatic water on mainstream U.S. sites such as Amazon, Walmart, CVS, and Walgreens. I did not find it sold over the counter there. In the U.S. it is typically a prescription item at a pharmacy. Please ask a doctor or pharmacist how to get it. This page will not link to unofficial sellers.</p>
+          <p>Prices below are what the pages showed on Sunday, December 6, 2026, Pacific time. Prices change. These are suggestions, not endorsements. See also <a class="buy-link" href="#bac-water">Bacteriostatic water vs. Hospira bacteriostatic water</a>.</p>
+          <p><a class="buy-link" href="https://www.peptidesupplyco.com/product/bac-water" target="_blank" rel="noopener noreferrer">Peptide Supply Co. BAC Water</a> is the product page Aaron chose. The live page listed two sizes, and the whole listing is marked “For research and laboratory use only. Not for human consumption.”</p>
+          <p>The default size, labeled <strong>10ml</strong> (not labeled Hospira), was <strong>$10.00</strong> for a single vial, or $25 for a 3-pack, $35 for a 5-pack, and $45 for a 10-pack, with 782 available.</p>
+          <p>A second size is labeled <strong>Hospira 30ml</strong> (the product image alt text also said “Hospira BAC Water”). That option was <strong>$22.00</strong> for a single vial, or $58 for a 3-pack, with 898 available. The page did not mention Pfizer, an NDC number, or a prescription requirement. Because this storefront sells the item as research-use-only, this page describes that option the way the seller labeled it and does not treat the listing as a confirmed FDA-pharmacy sale of Hospira Bacteriostatic Water for Injection, USP.</p>
+          <p>For the FDA-approved Hospira / Pfizer prescription product (Bacteriostatic Water for Injection, USP, 30 mL, NDC 0409-3977), a licensed U.S. medical supplier is <a class="buy-link" href="https://www.henryschein.com/us-en/medical/p/pharmacy/rx/sterile-water-inj-bact-mdv/1047765" target="_blank" rel="noopener noreferrer">Henry Schein: Pfizer Injectables bacteriostatic water, 30 mL, 25 vials per package, NDC 0409-3977-03</a>. That page calls it a prescription drug and says a state license must be on file to ship. No public price was shown (login required). You can also ask a local pharmacist whether a single 30 mL vial can be special-ordered with a prescription. This product is not typically sold over the counter at CVS, Walgreens, Amazon, or Walmart.</p>
         </li>
         <li id="buy-pen-supplies">
           <h3>Empty 3 mL pen cartridges and a reusable 3 mL pen</h3>
@@ -1147,7 +1261,8 @@
       const peptideEl = document.getElementById("peptideMg");
       const waterEl = document.getElementById("waterMl");
       const doseEl = document.getElementById("dose");
-      const presetEl = document.getElementById("preset");
+      const peptideSelect = document.getElementById("peptideSelect");
+      const vialSizeSelect = document.getElementById("vialSizeSelect");
       const unitMcg = document.getElementById("unitMcg");
       const unitMg = document.getElementById("unitMg");
       const themeToggle = document.getElementById("themeToggle");
@@ -1180,11 +1295,261 @@
         penWindow: document.getElementById("penWindow")
       };
 
+      // PEPTIDE_CATALOG: optional vial-size helpers only.
+      // This never prefills a dose or a water amount.
+      // Adding a peptide: append an object { id, name, category, sizes }.
+      // "sizes" is an array of vial-label milligrams, as commonly sold.
+      // Category ids: healing, metabolic, gh, cognitive, bioregulator,
+      // immune, skin, sleep, sexual, longevity, other.
+      const PEPTIDE_CATEGORIES = [
+        { id: "healing", label: "Healing and recovery" },
+        { id: "metabolic", label: "Weight and metabolic" },
+        { id: "gh", label: "GH secretagogues" },
+        { id: "cognitive", label: "Cognitive and nootropic" },
+        { id: "bioregulator", label: "Bioregulators" },
+        { id: "immune", label: "Immune" },
+        { id: "skin", label: "Skin and hair" },
+        { id: "sleep", label: "Sleep" },
+        { id: "sexual", label: "Sexual health" },
+        { id: "longevity", label: "Longevity and mitochondrial" },
+        { id: "other", label: "Other" }
+      ];
+
+      const PEPTIDES = [
+        { id: "ara-290", name: "ARA-290", category: "healing", sizes: [5, 10] },
+        { id: "bpc-157", name: "BPC-157", category: "healing", sizes: [5, 10] },
+        { id: "bpc-tb", name: "BPC-157 / TB-500 blend", category: "healing", sizes: [10, 20] },
+        { id: "glow", name: "GLOW blend (BPC-157 / TB-500 / GHK-Cu)", category: "healing", sizes: [70] },
+        { id: "kpv", name: "KPV", category: "healing", sizes: [5, 10] },
+        { id: "larazotide", name: "Larazotide", category: "healing", sizes: [5, 10] },
+        { id: "tb-500", name: "TB-500 (Thymosin Beta-4)", category: "healing", sizes: [2, 5, 10] },
+        { id: "vip", name: "VIP", category: "healing", sizes: [2, 5, 10] },
+
+        { id: "5-amino-1mq", name: "5-Amino-1MQ", category: "metabolic", sizes: [5, 10, 50] },
+        { id: "aod-9604", name: "AOD-9604", category: "metabolic", sizes: [2, 5, 10] },
+        { id: "cagrilintide", name: "Cagrilintide", category: "metabolic", sizes: [5, 10] },
+        { id: "hgh-frag", name: "HGH Fragment 176-191", category: "metabolic", sizes: [2, 5, 10] },
+        { id: "liraglutide", name: "Liraglutide", category: "metabolic", sizes: [3, 5, 10] },
+        { id: "mazdutide", name: "Mazdutide", category: "metabolic", sizes: [5, 10] },
+        { id: "retatrutide", name: "Retatrutide", category: "metabolic", sizes: [5, 10, 15, 20, 30] },
+        { id: "semaglutide", name: "Semaglutide", category: "metabolic", sizes: [2, 5, 10] },
+        { id: "survodutide", name: "Survodutide", category: "metabolic", sizes: [5, 10] },
+        { id: "tirzepatide", name: "Tirzepatide", category: "metabolic", sizes: [10, 15, 20, 30, 40, 60] },
+
+        { id: "cjc-dac", name: "CJC-1295 (with DAC)", category: "gh", sizes: [2, 5, 10] },
+        { id: "cjc-no-dac", name: "CJC-1295 (no DAC / Mod GRF 1-29)", category: "gh", sizes: [2, 5, 10] },
+        { id: "cjc-ipa", name: "CJC-1295 / Ipamorelin blend", category: "gh", sizes: [5, 10] },
+        { id: "ghrp-2", name: "GHRP-2", category: "gh", sizes: [5, 10] },
+        { id: "ghrp-6", name: "GHRP-6", category: "gh", sizes: [5, 10] },
+        { id: "hexarelin", name: "Hexarelin", category: "gh", sizes: [2, 5, 10] },
+        { id: "igf1-des", name: "IGF-1 DES", category: "gh", sizes: [0.1, 1] },
+        { id: "igf1-lr3", name: "IGF-1 LR3", category: "gh", sizes: [0.1, 1] },
+        { id: "ipamorelin", name: "Ipamorelin", category: "gh", sizes: [2, 5, 10] },
+        { id: "mgf", name: "MGF", category: "gh", sizes: [1, 2] },
+        { id: "peg-mgf", name: "PEG-MGF", category: "gh", sizes: [1, 2, 5] },
+        { id: "sermorelin", name: "Sermorelin", category: "gh", sizes: [2, 5, 10, 15] },
+        { id: "tesamorelin", name: "Tesamorelin", category: "gh", sizes: [2, 5, 10] },
+
+        { id: "dihexa", name: "Dihexa", category: "cognitive", sizes: [5, 10] },
+        { id: "na-selank", name: "N-Acetyl Selank", category: "cognitive", sizes: [5, 10] },
+        { id: "na-selank-amidate", name: "N-Acetyl Selank Amidate", category: "cognitive", sizes: [10, 30] },
+        { id: "na-semax", name: "N-Acetyl Semax", category: "cognitive", sizes: [10, 30] },
+        { id: "na-semax-amidate", name: "N-Acetyl Semax Amidate", category: "cognitive", sizes: [10, 20, 30] },
+        { id: "p21", name: "P21", category: "cognitive", sizes: [5, 10] },
+        { id: "pe-22-28", name: "PE-22-28", category: "cognitive", sizes: [5, 10] },
+        { id: "selank", name: "Selank", category: "cognitive", sizes: [5, 10] },
+        { id: "selank-semax", name: "Selank / Semax blend", category: "cognitive", sizes: [10, 20] },
+        { id: "semax", name: "Semax", category: "cognitive", sizes: [5, 10, 30] },
+
+        { id: "bronchogen", name: "Bronchogen", category: "bioregulator", sizes: [10, 20] },
+        { id: "cardiogen", name: "Cardiogen", category: "bioregulator", sizes: [10, 20] },
+        { id: "cartalax", name: "Cartalax", category: "bioregulator", sizes: [10, 20] },
+        { id: "cerluten", name: "Cerluten", category: "bioregulator", sizes: [10, 20] },
+        { id: "chonluten", name: "Chonluten", category: "bioregulator", sizes: [10, 20] },
+        { id: "cortagen", name: "Cortagen", category: "bioregulator", sizes: [10, 20] },
+        { id: "crystagen", name: "Crystagen", category: "bioregulator", sizes: [10, 20] },
+        { id: "endoluten", name: "Endoluten", category: "bioregulator", sizes: [10, 20] },
+        { id: "glandokort", name: "Glandokort", category: "bioregulator", sizes: [10, 20] },
+        { id: "gotratix", name: "Gotratix", category: "bioregulator", sizes: [20] },
+        { id: "libidon", name: "Libidon", category: "bioregulator", sizes: [20] },
+        { id: "livagen", name: "Livagen", category: "bioregulator", sizes: [10, 20] },
+        { id: "ovagen", name: "Ovagen", category: "bioregulator", sizes: [10, 20] },
+        { id: "pancragen", name: "Pancragen", category: "bioregulator", sizes: [10, 20] },
+        { id: "pinealon", name: "Pinealon", category: "bioregulator", sizes: [10, 20] },
+        { id: "prostamax", name: "Prostamax", category: "bioregulator", sizes: [10, 20] },
+        { id: "svetinorm", name: "Svetinorm", category: "bioregulator", sizes: [20] },
+        { id: "testagen", name: "Testagen", category: "bioregulator", sizes: [10, 20] },
+        { id: "thymagen", name: "Thymagen", category: "bioregulator", sizes: [10, 20] },
+        { id: "vesugen", name: "Vesugen", category: "bioregulator", sizes: [10, 20] },
+        { id: "vilon", name: "Vilon", category: "bioregulator", sizes: [10, 20] },
+        { id: "vladonix", name: "Vladonix", category: "bioregulator", sizes: [10, 20] },
+
+        { id: "ll-37", name: "LL-37", category: "immune", sizes: [5, 10] },
+        { id: "thymalin", name: "Thymalin", category: "immune", sizes: [10, 20] },
+        { id: "ta1", name: "Thymosin Alpha-1", category: "immune", sizes: [5, 10] },
+
+        { id: "ahk-cu", name: "AHK-Cu", category: "skin", sizes: [10, 50] },
+        { id: "ghk-cu", name: "GHK-Cu", category: "skin", sizes: [50, 100, 200] },
+        { id: "matrixyl", name: "Matrixyl", category: "skin", sizes: [10] },
+        { id: "melanotan-i", name: "Melanotan I", category: "skin", sizes: [5, 10] },
+        { id: "melanotan-ii", name: "Melanotan II", category: "skin", sizes: [5, 10] },
+        { id: "snap-8", name: "Snap-8", category: "skin", sizes: [10] },
+
+        { id: "dsip", name: "DSIP", category: "sleep", sizes: [2, 5, 10] },
+
+        { id: "gonadorelin", name: "Gonadorelin", category: "sexual", sizes: [2, 10] },
+        { id: "kisspeptin-10", name: "Kisspeptin-10", category: "sexual", sizes: [5, 10] },
+        { id: "pt-141", name: "PT-141 (Bremelanotide)", category: "sexual", sizes: [5, 10] },
+
+        { id: "epitalon", name: "Epitalon (Epithalon)", category: "longevity", sizes: [10, 50] },
+        { id: "foxo4-dri", name: "FOXO4-DRI", category: "longevity", sizes: [5, 10] },
+        { id: "humanin", name: "Humanin (HNG / S14G)", category: "longevity", sizes: [10] },
+        { id: "mots-c", name: "MOTS-c", category: "longevity", sizes: [10, 40] },
+        { id: "nad", name: "NAD+", category: "longevity", sizes: [100, 250, 500, 1000] },
+        { id: "ss-31", name: "SS-31 (Elamipretide)", category: "longevity", sizes: [10, 50] },
+
+        { id: "adipotide", name: "Adipotide", category: "other", sizes: [2, 5] },
+        { id: "follistatin-344", name: "Follistatin 344", category: "other", sizes: [0.1, 1] },
+        { id: "glutathione", name: "Glutathione", category: "other", sizes: [600, 1000, 1500, 2000] }
+      ];
+
       const SYRINGES = {
         100: { capacity: 100, ml: 1, label: "1 mL syringe (numbers go up to 100)", major: 10, mid: 5 },
         50: { capacity: 50, ml: 0.5, label: "0.5 mL syringe (numbers go up to 50)", major: 10, mid: 5 },
         30: { capacity: 30, ml: 0.3, label: "0.3 mL syringe (numbers go up to 30)", major: 5, mid: 1 }
       };
+
+
+      function findPeptide(id) {
+        for (var i = 0; i < PEPTIDES.length; i++) {
+          if (PEPTIDES[i].id === id) return PEPTIDES[i];
+        }
+        return null;
+      }
+
+      function sameMg(a, b) {
+        var x = parseFloat(a);
+        var y = parseFloat(b);
+        return isFinite(x) && isFinite(y) && Math.abs(x - y) < 1e-9;
+      }
+
+      function fillPeptideSelect() {
+        var keep = peptideSelect.value;
+        peptideSelect.innerHTML = "";
+        var first = document.createElement("option");
+        first.value = "";
+        first.textContent = "I’ll type the milligrams myself";
+        peptideSelect.appendChild(first);
+        PEPTIDE_CATEGORIES.forEach(function (cat) {
+          var items = PEPTIDES.filter(function (p) { return p.category === cat.id; })
+            .sort(function (a, b) { return a.name.localeCompare(b.name, "en", { sensitivity: "base" }); });
+          if (!items.length) return;
+          var group = document.createElement("optgroup");
+          group.label = cat.label;
+          items.forEach(function (p) {
+            var opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = p.name;
+            group.appendChild(opt);
+          });
+          peptideSelect.appendChild(group);
+        });
+        if (keep && findPeptide(keep)) peptideSelect.value = keep;
+      }
+
+      function fillSizeSelect(peptide, selectedSize) {
+        vialSizeSelect.innerHTML = "";
+        if (!peptide) {
+          var opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "Choose a peptide first";
+          vialSizeSelect.appendChild(opt);
+          vialSizeSelect.disabled = true;
+          return;
+        }
+        vialSizeSelect.disabled = false;
+        var placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Choose a vial size";
+        vialSizeSelect.appendChild(placeholder);
+        peptide.sizes.forEach(function (mg) {
+          var opt = document.createElement("option");
+          opt.value = String(mg);
+          opt.textContent = String(mg) + " mg";
+          vialSizeSelect.appendChild(opt);
+        });
+        var other = document.createElement("option");
+        other.value = "other";
+        other.textContent = "Other / type my own";
+        vialSizeSelect.appendChild(other);
+        if (selectedSize != null && selectedSize !== "") {
+          vialSizeSelect.value = String(selectedSize);
+          if (vialSizeSelect.value !== String(selectedSize)) vialSizeSelect.value = "other";
+        }
+      }
+
+      function syncSizeToTypedMg() {
+        var pep = findPeptide(peptideSelect.value);
+        if (!pep || vialSizeSelect.disabled) return;
+        var typed = peptideEl.value;
+        var match = null;
+        pep.sizes.forEach(function (mg) {
+          if (sameMg(typed, mg)) match = String(mg);
+        });
+        vialSizeSelect.value = match || "other";
+      }
+
+      function doseEntryHint(value, unit) {
+        var n = parseFloat(value);
+        if (!isFinite(n) || n <= 0) return null;
+        if (unit === "mcg" && n < 1) {
+          var suggested = Math.round(n * 1000);
+          if (suggested <= 0) return null;
+          return {
+            type: "mcg-decimal",
+            suggested: suggested,
+            message: "Did you mean " + suggested + " mcg? For mcg, type the whole number."
+          };
+        }
+        if (unit === "mg" && n >= 100) {
+          return { type: "mg-large", message: "Did you mean mcg?" };
+        }
+        return null;
+      }
+
+      function updateDoseHint() {
+        var guide = document.getElementById("doseTypeGuide");
+        var warn = document.getElementById("doseEntryWarn");
+        if (guide) guide.hidden = doseUnit !== "mcg";
+        if (!warn) return;
+        var hint = doseEntryHint(doseEl.value, doseUnit);
+        if (!hint) {
+          warn.hidden = true;
+          warn.innerHTML = "";
+          return;
+        }
+        warn.hidden = false;
+        warn.innerHTML = "";
+        var p = document.createElement("p");
+        p.textContent = hint.message;
+        warn.appendChild(p);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        if (hint.type === "mcg-decimal") {
+          btn.textContent = "Use " + hint.suggested + " mcg";
+          btn.addEventListener("click", function () {
+            doseEl.value = String(hint.suggested);
+            render();
+          });
+        } else {
+          btn.textContent = "Switch to mcg";
+          btn.addEventListener("click", function () {
+            setDoseUnit("mcg");
+            render();
+          });
+        }
+        warn.appendChild(btn);
+      }
 
       let doseUnit = "mcg";
       let device = "syringe";
@@ -1412,6 +1777,7 @@
           setAnswer("", "Your answer", friendlyPen(result.units), "That’s " + unitPhrase, pNote);
         }
 
+        updateDoseHint();
         save();
       }
 
@@ -1423,7 +1789,8 @@
           doseUnit: doseUnit,
           syringe: String(syringeCapacity),
           device: device,
-          preset: presetEl.selectedIndex,
+          peptideId: peptideSelect.value,
+          vialSize: vialSizeSelect.value,
           theme: document.documentElement.getAttribute("data-theme")
         };
       }
@@ -1477,14 +1844,21 @@
         if (saved.doseUnit === "mg" || saved.doseUnit === "mcg") setDoseUnit(saved.doseUnit);
         if (saved.syringe && SYRINGES[saved.syringe]) setSyringe(saved.syringe);
         if (saved.device === "pen" || saved.device === "syringe") setDevice(saved.device);
-        if (Number.isInteger(saved.preset) && saved.preset >= 0 && saved.preset < presetEl.options.length) {
-          presetEl.selectedIndex = saved.preset;
+        if (saved.peptideId && findPeptide(saved.peptideId)) {
+          peptideSelect.value = saved.peptideId;
+          fillSizeSelect(findPeptide(saved.peptideId), saved.vialSize || "");
+          if (saved.peptideMg != null) syncSizeToTypedMg();
         }
       }
 
-      presetEl.addEventListener("change", function () {
-        var option = presetEl.selectedOptions[0];
-        if (option && option.value) peptideEl.value = option.value;
+      peptideSelect.addEventListener("change", function () {
+        var pep = findPeptide(peptideSelect.value);
+        fillSizeSelect(pep, "");
+        render();
+      });
+      vialSizeSelect.addEventListener("change", function () {
+        var val = vialSizeSelect.value;
+        if (val && val !== "other") peptideEl.value = val;
         render();
       });
 
@@ -1508,21 +1882,23 @@
         doseEl.value = "250";
         setDoseUnit("mcg");
         if (device === "syringe") setSyringe(100);
-        presetEl.selectedIndex = 0;
+        peptideSelect.value = "";
+        fillSizeSelect(null);
         render();
         document.getElementById("answerCard").scrollIntoView({ behavior: "smooth", block: "center" });
       });
 
       ["input", "change"].forEach(function (evt) {
         peptideEl.addEventListener(evt, function () {
-          var option = presetEl.selectedOptions[0];
-          if (option && option.value && peptideEl.value !== option.value) presetEl.selectedIndex = 0;
+          if (peptideSelect.value) syncSizeToTypedMg();
           render();
         });
         waterEl.addEventListener(evt, render);
         doseEl.addEventListener(evt, render);
       });
 
+      fillPeptideSelect();
+      fillSizeSelect(null);
       load();
       loadChecks();
       render();
@@ -1530,7 +1906,8 @@
       window.PeptideCalculator = {
         calculate: calculate,
         friendlyDraw: friendlyDraw,
-        friendlyPen: friendlyPen
+        friendlyPen: friendlyPen,
+        doseEntryHint: doseEntryHint
       };
     })();
   </script>
