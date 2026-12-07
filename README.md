@@ -27,6 +27,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - A “Choosing a pen” section with Aaron’s Research Pen V4 and V4 Plastique recommendations, including a simple comparison
 - A plain-English guide to using a 0.22 micron syringe filter (optional but recommended), plus Aaron’s Amazon picks for transfer supplies
 - A storage tip to keep mixed peptides in the fridge and out of light
+- A “Label your vial or pen” section with a sample label, plus a live “Your label” built from the calculator inputs and a Copy label text button
 - “What you need” checklists for mixing and for cartridge transfer, with links into a “Where to buy” section
 - Example U.S. purchase links for syringe sizes and common supplies (suggestions, not endorsements)
 - A reassuring FAQ for common first-time worries
@@ -70,7 +71,7 @@ These are general steps. Follow the instructions that came with your vial, and a
 4. **Optional but recommended: use a syringe filter.** After drawing the water, twist a 0.22 micron sterile filter onto the Luer-lock syringe, put the needle on the other end of the filter, and push the water through into the vial. Use one new filter per transfer, and do not pull liquid backward through it. See **Using a syringe filter** on the page.
 5. **Let the water run slowly down the side** of the peptide vial, onto the powder. Do not blast it straight at the powder.
 6. **Swirl gently. Never shake.** Roll or swirl the vial until the powder dissolves. Shaking can damage some peptides.
-7. **Label the vial with the date** you mixed it. You can also write how much water you added.
+7. **Label the vial with the date** you mixed it. See **Label your vial or pen** on the page for a sample, and use **Your label** in the calculator to copy the wording (name, vial or pen size, units per 1 mg, and the fill date).
 8. **Put it in the refrigerator** (the fridge, not the freezer, unless your instructions say otherwise). Keep mixed (reconstituted) peptides out of light. If you leave the mixed peptide in a vial, keep the vial in its box or another dark container. This page will not guess how long a mixed vial stays usable — follow your own instructions or ask a pharmacist.
 
 ## Moving mixed peptide into a pen cartridge
@@ -83,7 +84,7 @@ This is optional. Using a syringe for each dose is fine.
 4. Optional but recommended: twist a 0.22 micron sterile syringe filter onto the syringe, then put a needle on the other end of the filter. See **Using a syringe filter** on the page.
 5. Slowly push the liquid into an empty 3 mL cartridge. Do not overfill. If you move the liquid as-is, the strength stays the same. If you add extra water, update the water amount in the calculator.
 6. Get the air out by tapping gently and easing the plunger, following your cartridge and pen instructions.
-7. Load the cartridge into a reusable 3 mL pen that is compatible with those cartridges. See **Choosing a pen** on the page for Aaron’s recommendations.
+7. Load the cartridge into a reusable 3 mL pen that is compatible with those cartridges. See **Choosing a pen** on the page for Aaron’s recommendations. Label the pen (see **Label your vial or pen**).
 8. Attach a new pen needle and **prime** the pen (dial a small amount, often 2 units — check the manual — and press until a drop appears). Priming is not your dose.
 9. Dial the units shown by the calculator. It uses a standard U-100 pen scale: **1 unit = 0.01 mL**, the same as a U-100 syringe. Keep the loaded pen in the fridge and out of light; the pen helps shield the liquid every time the fridge is opened and closed.
 
@@ -95,7 +96,7 @@ This is optional. Using a syringe for each dose is fine.
 
 **For cartridge transfer, also:** a 3 mL Luer-lock syringe and transfer needle, empty 3 mL pen cartridges, a reusable 3 mL pen compatible with those cartridges, and pen needles (a common size is 4–6 mm, 31–32G).
 
-**Optional but nice to have:** a 3 mL cartridge holder with a 4-slot storage case and purge / fill station.
+**Optional but nice to have:** a 3 mL cartridge holder with a 4-slot storage case and purge / fill station, and a NIIMBOT D110 Bluetooth label maker.
 
 This is a generic parts list, not a recommendation of any brand. The page’s **Where to buy** section has example product pages you can open in a new tab.
 
@@ -126,11 +127,12 @@ All of the insulin syringes listed here are **EasyTouch U-100, 31-gauge, 5/16 in
 
 - Alcohol prep pads: [CURAD, 400 count, 70% isopropyl, thick 1-ply, $4.49](https://www.amazon.com/dp/B00KOSP454) (in stock). Alternative: [EasyTouch 200 count, HealthWarehouse, $8.90](https://www.healthwarehouse.com/easytouchr-alcohol-prep-pads-spun-lace-200ct)
 - 3 mL Luer-lock syringes without needle: [ginallt, 50 pack, $12.99](https://www.amazon.com/dp/B0DHWSPQ4B) (in stock)
-- Transfer tips: [TENKAIWICK 29G × 1/2 inch (13 mm), 150 pack, $9.99](https://www.amazon.com/dp/B0BY1CH11G) (in stock; listing says industrial and laboratory use only, not for medical use). Alternative: [BD/Embecta 3 mL Luer-Lok with 23G × 1" needle, box of 100, HealthWarehouse, $42.95](https://www.healthwarehouse.com/bd-syringe-23-gauge-3cc-1-needle-100-count)
+- Transfer tips: [TENKAIWICK 29G × 1/2 inch (13 mm), 150 pack, $9.99](https://www.amazon.com/dp/B0BY1CH11G) (in stock; from Aaron’s own use, these work great). The listing says industrial and laboratory use only, not for medical use. Alternative: [BD/Embecta 3 mL Luer-Lok with 23G × 1" needle, box of 100, HealthWarehouse, $42.95](https://www.healthwarehouse.com/bd-syringe-23-gauge-3cc-1-needle-100-count)
 - Syringe filters: [Biomed Scientific sterile hydrophilic PES, 0.22 µm, 13 mm, 10 pack, $11.99](https://www.amazon.com/dp/B087FXPH93) (in stock; about $1.20 each)
-- Pen needles: [GLUCO-CARE 32G × 5 mm, 100 count, $9.97](https://www.amazon.com/dp/B0DL4YCZBZ) (in stock). Alternative: [EasyTouch 32G × 4 mm, box of 100, HealthWarehouse, $29.30](https://www.healthwarehouse.com/easytouch-pen-needle-32-gauge-5-32-100ct)
-- Empty 3 mL pen cartridges: [ZORLIX 30 pack, $13.99](https://www.amazon.com/dp/B0GX1TKK6S) (in stock; listing says compatible with V1 and V2 pens — confirm fit with your pen)
+- Pen needles: [GLUCO-CARE 32G × 5 mm, 100 count, $9.97](https://www.amazon.com/dp/B0DL4YCZBZ) (in stock; from Aaron’s own use, 5 mm tips stay hidden in the V4, and anything longer than 5 mm will show). Alternative: [EasyTouch 32G × 4 mm, box of 100, HealthWarehouse, $29.30](https://www.healthwarehouse.com/easytouch-pen-needle-32-gauge-5-32-100ct)
+- Empty 3 mL pen cartridges: [ZORLIX 30 pack, $13.99](https://www.amazon.com/dp/B0GX1TKK6S) (in stock; from Aaron’s own use, these fit all his pens, including the V4 and V4 Plastique). The listing says compatible with V1 and V2 pens.
 - Optional but nice to have: [3 mL cartridge holder with purge tower and 4-slot storage case, $14.99](https://www.amazon.com/dp/B0FS13HQJJ) (in stock; for 12 mm × 64 mm 3 mL cartridges)
+- Optional label maker: [NIIMBOT D110 Upgrade Mini Label Maker, White, with 1 label tape, $15.99](https://www.amazon.com/dp/B0D1CBDFP3) (in stock, sold by NIIMBOT-Direct)
 - Sharps container: [Alcedo 1-quart, Amazon, $6.95](https://www.amazon.com/dp/B0BFJW6X41) (in stock, sold by Alcedo Health, shipped by Amazon)
 - Sharps container (pharmacy option): [BD/Embecta 1.4-quart collector, HealthWarehouse, $11.54](https://www.healthwarehouse.com/bd-embecta-305557-sharps-collector-1-4qt-red) (in stock)
 
@@ -142,10 +144,10 @@ All of the insulin syringes listed here are **EasyTouch U-100, 31-gauge, 5/16 in
 
 **Reusable 3 mL pens (Aaron’s recommendation):** See the page section *Choosing a pen*. Both Peptide Critic pages were live and in stock on Sunday, December 6, 2026, Pacific time. Prices change. Both listings are marked for research use only, not for human or veterinary use.
 
-- [Research Pen V4, $24.99 per pen](https://peptidecritic.com/store/research-peptide-pen-v4-black): standard 3 mL cartridges; 8 colors (Black, Blue, Green, Bronze, Silver, Gold, Red, Rose Gold); concealed needle tip. Aaron’s first suggestion. He notes leftover liquid can remain in the cartridge.
+- [Research Pen V4, $24.99 per pen](https://peptidecritic.com/store/research-peptide-pen-v4-black): standard 3 mL cartridges; 8 colors (Black, Blue, Green, Bronze, Silver, Gold, Red, Rose Gold); concealed needle tip. From Aaron’s own use, tips 5 mm and shorter stay hidden; anything longer than 5 mm will show. Aaron’s first suggestion. He notes leftover liquid can remain in the cartridge.
 - [V4 Plastique Research Pen, $23.99 per pen](https://peptidecritic.com/store/v4-plastique-research-pen): one color (Black). Aaron’s next-best choice if you want the pen to dispense nearly everything out of the cartridge; you lose the hidden needle tip.
 
-**Empty 3 mL pen cartridges:** Aaron’s pick is the [ZORLIX 30-pack, $13.99](https://www.amazon.com/dp/B0GX1TKK6S) listed above. Match the cartridge to the pen. Using a syringe for each dose is also a complete option.
+**Empty 3 mL pen cartridges:** Aaron’s pick is the [ZORLIX 30-pack, $13.99](https://www.amazon.com/dp/B0GX1TKK6S) listed above. From his own use, these fit all his pens, including the V4 and V4 Plastique. Using a syringe for each dose is also a complete option.
 
 ## Formulas
 
