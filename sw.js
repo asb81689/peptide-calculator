@@ -1,6 +1,6 @@
 /* Peptide Mixing Helper service worker.
    Bump CACHE_NAME when cached files change so clients pick up a fresh set. */
-const CACHE_NAME = "peptide-helper-v3";
+const CACHE_NAME = "peptide-helper-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
