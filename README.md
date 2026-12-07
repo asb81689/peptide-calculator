@@ -18,6 +18,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - A picture of the syringe fill, or a pen dose window
 - Choice of U-100 1 mL, 0.5 mL, or 0.3 mL syringes, explained in everyday words
 - Optional peptide and vial-size drop-downs (60+ commonly sold research peptides, grouped by category). Choosing a vial size only fills the milligrams on the label — it is not a dosing recommendation
+- A “How much BAC water?” helper near the water field, with a small table of common water amounts (1, 2, 3, 5, and 10 mL), the resulting strength, and — when a dose is entered — the matching units, plus notes for syringe fit and easy-to-read marks. A “Use this” button fills the water field. This is number conversion only, not a recommendation of how much water to use.
 - A “How to type it” example for mcg doses, plus a gentle warning if a mcg value looks like a decimal or an mg value looks unusually large
 - A plain-English section on bacteriostatic water versus Hospira bacteriostatic water, with example purchase links
 - mcg / mg toggle
@@ -58,6 +59,7 @@ The optional drop-downs are built from one JavaScript object in `index.html`, ne
 - `name` is what appears in the Peptide menu.
 - `category` must match a `PEPTIDE_CATEGORIES` id (`healing`, `metabolic`, `gh`, `cognitive`, `bioregulator`, `immune`, `skin`, `sleep`, `sexual`, `longevity`, or `other`).
 - `sizes` is an array of vial-label milligrams only — never doses or water amounts. The menu always includes “Other / type my own.”
+- Optional `minMlPer100mg` is a minimum bacteriostatic water amount, in milliliters, per 100 mg of peptide. Only add this when you have a known minimum; do not invent values. GHK-Cu uses `3` (3 mL per 100 mg, so a 50 mg vial has a 1.5 mL minimum). The “How much BAC water?” helper uses this to mark rows as “too little water” and to warn if the entered water is below the minimum. It is a mixing note, not a dose recommendation.
 
 The Peptide menu is grouped by category and sorted alphabetically inside each group. After you add an entry, reload the page. No build step is required.
 

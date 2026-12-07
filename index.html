@@ -66,6 +66,17 @@
       --theme-color: #101816;
     }
     * { box-sizing: border-box; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -278,6 +289,86 @@
       border-radius: 4px;
       box-shadow: 0 0 0 4px var(--accent-dim);
     }
+
+    .bac-helper {
+      margin-top: 16px;
+      padding: 16px 16px 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .bac-helper-title {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .bac-helper > .help { margin-top: 0; }
+    .bac-table-wrap { overflow-x: auto; margin: 10px -4px 4px; }
+    table.bac-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 1.02rem;
+      min-width: 520px;
+    }
+    .bac-table th, .bac-table td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .bac-table th {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      font-weight: 750;
+    }
+    .bac-table tbody tr:last-child td { border-bottom: 0; }
+    .bac-table tr.is-current td { background: var(--accent-dim); }
+    .bac-table tr.is-too-little td { background: var(--warning-bg); }
+    .bac-table .bac-flag {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+    .bac-table .bac-flag-warn {
+      color: var(--warning);
+      font-weight: 750;
+    }
+    .bac-table .bac-flag-tight {
+      color: var(--danger);
+      font-weight: 750;
+    }
+    .bac-table .bac-flag-easy { font-weight: 750; color: var(--text); }
+    .bac-use-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      background: var(--bg-elev);
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bac-use-btn:hover { background: var(--accent); color: var(--accent-ink); }
+    .bac-use-btn:focus { outline: none; box-shadow: 0 0 0 4px var(--accent-dim); }
+    .bac-use-btn.is-current {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .bac-min-warn {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-line);
+      color: var(--text);
+      font-weight: 650;
+    }
+    .bac-min-warn[hidden] { display: none; }
 
     @media (min-width: 700px) {
       .preset-pair { grid-template-columns: 1fr 1fr; align-items: end; gap: 16px; }
@@ -1014,6 +1105,27 @@
         <label class="field-label" for="waterMl">How much water are you adding, in milliliters (mL)?</label>
         <input id="waterMl" type="number" inputmode="decimal" min="0" step="any" placeholder="For example, 2" />
         <p class="help">“Water” here means bacteriostatic water: sterile water with a small amount of preservative, so the mixed vial can be kept in the fridge. Enter the amount you actually put in, not an amount from this page. A milliliter (mL) is a small measure of liquid — 1 mL is the same as 1 cc.</p>
+        <div class="bac-helper" id="bacWaterHelper" hidden>
+          <p class="bac-helper-title">How much BAC water?</p>
+          <p class="help">If you already know how much water you are adding, type it above. The table below only shows how the numbers change at a few common amounts. It is not a recommendation of how much water to use, and it does not choose a dose.</p>
+          <p class="help" id="bacMinNote" hidden></p>
+          <div class="bac-table-wrap">
+            <table class="bac-table" id="bacWaterTable">
+              <caption class="sr-only">Common water amounts and the resulting strength</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Water</th>
+                  <th scope="col">Strength</th>
+                  <th scope="col" id="bacDoseColHead">Your entered dose</th>
+                  <th scope="col">Notes</th>
+                  <th scope="col"><span class="sr-only">Choose this amount</span></th>
+                </tr>
+              </thead>
+              <tbody id="bacWaterBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="bac-min-warn" id="bacMinWarn" hidden role="status"></div>
       </div>
 
       <div class="step">
@@ -1746,6 +1858,11 @@
       const peptideEl = document.getElementById("peptideMg");
       const waterEl = document.getElementById("waterMl");
       const doseEl = document.getElementById("dose");
+      const bacWaterHelper = document.getElementById("bacWaterHelper");
+      const bacWaterBody = document.getElementById("bacWaterBody");
+      const bacDoseColHead = document.getElementById("bacDoseColHead");
+      const bacMinNote = document.getElementById("bacMinNote");
+      const bacMinWarn = document.getElementById("bacMinWarn");
       const labelLineName = document.getElementById("labelLineName");
       const labelLineSize = document.getElementById("labelLineSize");
       const labelLineStrength = document.getElementById("labelLineStrength");
@@ -1795,9 +1912,14 @@
       };
 
       // PEPTIDE_CATALOG: optional vial-size helpers only.
-      // This never prefills a dose or a water amount.
+      // This never prefills a dose or a water amount (the water table's
+      // "Use this" button only fills water when the person taps it).
       // Adding a peptide: append an object { id, name, category, sizes }.
       // "sizes" is an array of vial-label milligrams, as commonly sold.
+      // Optional minMlPer100mg: a known minimum of bacteriostatic water,
+      // in mL, per 100 mg of peptide. Only add this when you have a
+      // known minimum; do not invent values. Example: GHK-Cu uses 3
+      // (3 mL per 100 mg, so a 50 mg vial has a 1.5 mL minimum).
       // Category ids: healing, metabolic, gh, cognitive, bioregulator,
       // immune, skin, sleep, sexual, longevity, other.
       const PEPTIDE_CATEGORIES = [
@@ -1888,7 +2010,7 @@
         { id: "ta1", name: "Thymosin Alpha-1", category: "immune", sizes: [5, 10] },
 
         { id: "ahk-cu", name: "AHK-Cu", category: "skin", sizes: [10, 50] },
-        { id: "ghk-cu", name: "GHK-Cu", category: "skin", sizes: [50, 100, 200] },
+        { id: "ghk-cu", name: "GHK-Cu", category: "skin", sizes: [50, 100, 200], minMlPer100mg: 3 },
         { id: "matrixyl", name: "Matrixyl", category: "skin", sizes: [10] },
         { id: "melanotan-i", name: "Melanotan I", category: "skin", sizes: [5, 10] },
         { id: "melanotan-ii", name: "Melanotan II", category: "skin", sizes: [5, 10] },
@@ -2171,6 +2293,145 @@
         return formatNum(n, n > 0 && n < 1 ? 2 : 1);
       }
 
+
+      const WATER_OPTION_ML = [1, 2, 3, 5, 10];
+
+      function minWaterMl(vialMg, minMlPer100mg) {
+        if (!Number.isFinite(vialMg) || vialMg <= 0) return null;
+        if (!Number.isFinite(minMlPer100mg) || minMlPer100mg <= 0) return null;
+        return (vialMg / 100) * minMlPer100mg;
+      }
+
+      function isNearWholeMark(units) {
+        return Math.abs(units - Math.round(units)) <= 0.1 + 1e-9;
+      }
+
+      function describeWaterOption(vialMg, waterMl, doseMcg, syringeCapacity, minWater) {
+        var row = {
+          waterMl: waterMl,
+          concentrationMgMl: vialMg / waterMl,
+          units: null,
+          tooLittleWater: minWater != null && waterMl < minWater - 1e-9,
+          fitsSyringe: null,
+          easyToMeasure: null
+        };
+        if (Number.isFinite(doseMcg) && doseMcg > 0) {
+          row.units = (doseMcg / 1000) * waterMl * 100 / vialMg;
+          if (Number.isFinite(syringeCapacity) && syringeCapacity > 0) {
+            row.fitsSyringe = row.units <= syringeCapacity + 1e-9;
+          }
+          row.easyToMeasure = row.units >= 5 - 1e-9 && isNearWholeMark(row.units);
+        }
+        return row;
+      }
+
+      function waterOptionNotes(row, checkSyringe) {
+        var notes = [];
+        if (row.tooLittleWater) notes.push("tooLittle");
+        if (row.units != null) {
+          if (checkSyringe && row.fitsSyringe === false) notes.push("tooManyUnits");
+          else if (checkSyringe && row.fitsSyringe) notes.push("fits");
+          if (row.easyToMeasure) notes.push("easy");
+          else if (row.units < 5 - 1e-9) notes.push("smallDraw");
+        }
+        return notes;
+      }
+
+      function updateBacWaterHelper() {
+        if (!bacWaterHelper || !bacWaterBody) return;
+        var peptide = parsePositive(peptideEl);
+        var water = parsePositive(waterEl);
+        var dose = parsePositive(doseEl);
+        var selected = findPeptide(peptideSelect.value);
+        var minWater = (peptide.ok && selected) ? minWaterMl(peptide.value, selected.minMlPer100mg) : null;
+        var doseMcg = null;
+        if (dose.ok) doseMcg = doseUnit === "mg" ? dose.value * 1000 : dose.value;
+        var checkSyringe = device === "syringe";
+
+        if (peptide.ok && water.ok && minWater != null && water.value < minWater - 1e-9) {
+          bacMinWarn.hidden = false;
+          bacMinWarn.textContent = "The water you entered (" + formatNum(water.value, 4) + " mL) is less than the minimum this helper has for " + selected.name + " (" + formatNum(minWater, 4) + " mL for a " + formatNum(peptide.value, 4) + " mg vial). This is a mixing note, not medical advice.";
+        } else {
+          bacMinWarn.hidden = true;
+          bacMinWarn.textContent = "";
+        }
+
+        if (!peptide.ok) {
+          bacWaterHelper.hidden = true;
+          bacWaterBody.innerHTML = "";
+          return;
+        }
+
+        bacWaterHelper.hidden = false;
+        if (minWater != null && selected) {
+          bacMinNote.hidden = false;
+          bacMinNote.textContent = selected.name + " has a minimum water amount recorded in this helper: at least " + formatNum(selected.minMlPer100mg, 4) + " mL per 100 mg. For a " + formatNum(peptide.value, 4) + " mg vial, that is " + formatNum(minWater, 4) + " mL. This is a mixing note, not a dose recommendation.";
+        } else {
+          bacMinNote.hidden = true;
+          bacMinNote.textContent = "";
+        }
+
+        var showDose = doseMcg != null;
+        if (bacDoseColHead) bacDoseColHead.hidden = !showDose;
+
+        bacWaterBody.innerHTML = "";
+        WATER_OPTION_ML.forEach(function (ml) {
+          var row = describeWaterOption(peptide.value, ml, doseMcg, syringeCapacity, minWater);
+          var isCurrent = water.ok && Math.abs(water.value - ml) < 1e-6;
+          var notes = waterOptionNotes(row, checkSyringe);
+          var tr = document.createElement("tr");
+          if (isCurrent) tr.classList.add("is-current");
+          if (row.tooLittleWater) tr.classList.add("is-too-little");
+
+          var tdWater = document.createElement("td");
+          tdWater.textContent = formatNum(ml, 4) + " mL";
+          tr.appendChild(tdWater);
+
+          var tdConc = document.createElement("td");
+          tdConc.textContent = formatNum(row.concentrationMgMl, 3) + " mg/mL";
+          tr.appendChild(tdConc);
+
+          var tdDose = document.createElement("td");
+          if (showDose) tdDose.textContent = formatUnits(row.units) + " units";
+          else tdDose.hidden = true;
+          tr.appendChild(tdDose);
+
+          var tdNotes = document.createElement("td");
+          notes.forEach(function (key) {
+            var span = document.createElement("span");
+            span.className = "bac-flag";
+            if (key === "tooLittle") {
+              span.className += " bac-flag-warn";
+              span.textContent = "Too little water";
+            } else if (key === "tooManyUnits") {
+              span.className += " bac-flag-tight";
+              span.textContent = "More than this syringe holds";
+            } else if (key === "fits") {
+              span.textContent = "Fits this syringe";
+            } else if (key === "easy") {
+              span.className += " bac-flag-easy";
+              span.textContent = "Easy to measure (5 or more units, near a whole line)";
+            } else if (key === "smallDraw") {
+              span.textContent = "A small draw (under 5 units)";
+            }
+            tdNotes.appendChild(span);
+          });
+          if (!notes.length) tdNotes.textContent = "—";
+          tr.appendChild(tdNotes);
+
+          var tdUse = document.createElement("td");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bac-use-btn" + (isCurrent ? " is-current" : "");
+          btn.textContent = isCurrent ? "Using this" : "Use this";
+          btn.setAttribute("data-water-ml", String(ml));
+          tdUse.appendChild(btn);
+          tr.appendChild(tdUse);
+
+          bacWaterBody.appendChild(tr);
+        });
+      }
+
       function friendlyDraw(units) {
         const rounded = Math.round(units * 10) / 10;
         if (Math.abs(rounded - Math.round(rounded)) < 1e-9) {
@@ -2379,6 +2640,7 @@
         waterEl.classList.toggle("invalid", !water.ok && !water.empty);
         doseEl.classList.toggle("invalid", !dose.ok && !dose.empty);
         updateYourLabel(peptide, water, dose);
+        updateBacWaterHelper();
 
         out.caption.textContent = syringe.label;
         drawMarks(syringe.capacity, syringe.major, syringe.mid);
@@ -2640,6 +2902,32 @@
         });
       }
 
+      function applyBacWaterChoice(btn) {
+        if (!btn) return;
+        var ml = btn.getAttribute("data-water-ml");
+        if (ml == null || ml === "") return;
+        waterEl.value = ml;
+        render();
+        waterEl.focus();
+      }
+
+      // Listen on the stable helper, and use pointerdown as well as click.
+      // If a nearby field blurs and re-renders the table mid-click, a
+      // button-level click handler would be lost.
+      if (bacWaterHelper) {
+        bacWaterHelper.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          var btn = e.target.closest ? e.target.closest(".bac-use-btn") : null;
+          if (btn && bacWaterHelper.contains(btn)) applyBacWaterChoice(btn);
+        });
+        bacWaterHelper.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest(".bac-use-btn") : null;
+          if (!btn || !bacWaterHelper.contains(btn)) return;
+          if (waterEl.value === btn.getAttribute("data-water-ml")) return;
+          applyBacWaterChoice(btn);
+        });
+      }
+
       ["input", "change"].forEach(function (evt) {
         peptideEl.addEventListener(evt, function () {
           if (peptideSelect.value) syncSizeToTypedMg();
@@ -2662,7 +2950,12 @@
         doseEntryHint: doseEntryHint,
         buildLabel: buildLabel,
         buildDoseLine: buildDoseLine,
-        formatFilledDate: formatFilledDate
+        formatFilledDate: formatFilledDate,
+        WATER_OPTION_ML: WATER_OPTION_ML,
+        minWaterMl: minWaterMl,
+        isNearWholeMark: isNearWholeMark,
+        describeWaterOption: describeWaterOption,
+        waterOptionNotes: waterOptionNotes
       };
     })();
   </script>
