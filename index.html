@@ -344,6 +344,9 @@
       border-radius: 4px;
       box-shadow: 0 0 0 4px var(--accent-dim);
     }
+    .peptide-name-field { margin-top: 16px; }
+    .peptide-name-field .field-label { margin-bottom: 6px; }
+    .peptide-name-field .help { margin-top: 6px; }
 
     .bac-helper {
       margin-top: 16px;
@@ -1153,6 +1156,11 @@
           </div>
         </div>
         <button type="button" class="type-own-link" id="typeOwnVialBtn">Or type your own vial size</button>
+        <div class="peptide-name-field">
+          <label class="field-label" for="peptideName">Peptide name (optional)</label>
+          <input id="peptideName" type="text" maxlength="40" placeholder="For example, Tirz" autocomplete="off" />
+          <p class="help">This is the name that appears on your label. Choosing a peptide above fills it in, and you can still change it. If you leave it blank, the label will say Peptide.</p>
+        </div>
         <p class="help" id="preset-help">This only fills in how many milligrams are in the vial. It is not a dose recommendation. You can still type any number in step 1.</p>
       </div>
 
@@ -1926,6 +1934,7 @@
       const copyLabelBtn = document.getElementById("copyLabelBtn");
       const copyLabelStatus = document.getElementById("copyLabelStatus");
       const peptideSelect = document.getElementById("peptideSelect");
+      const peptideNameEl = document.getElementById("peptideName");
       const vialSizeSelect = document.getElementById("vialSizeSelect");
       const unitMcg = document.getElementById("unitMcg");
       const unitMg = document.getElementById("unitMg");
@@ -2592,10 +2601,17 @@
       }
 
 
-      function defaultLabelName() {
-        var pep = findPeptide(peptideSelect.value);
-        if (pep) return pep.name;
+      function resolveLabelName(typedName, peptideName) {
+        var typed = (typedName || "").trim();
+        if (typed) return typed;
+        if (peptideName) return peptideName;
         return "Peptide";
+      }
+
+      function defaultLabelName() {
+        var typed = peptideNameEl ? peptideNameEl.value : "";
+        var pep = findPeptide(peptideSelect.value);
+        return resolveLabelName(typed, pep ? pep.name : "");
       }
 
       function calculatorLabel(peptide, water, dose) {
@@ -2670,6 +2686,7 @@
       function startOver() {
         peptideSelect.value = "";
         fillSizeSelect(null);
+        if (peptideNameEl) peptideNameEl.value = "";
         peptideEl.value = "";
         waterEl.value = "";
         doseEl.value = "";
@@ -2820,6 +2837,7 @@
           device: device,
           peptideId: peptideSelect.value,
           vialSize: vialSizeSelect.value,
+          peptideName: peptideNameEl ? peptideNameEl.value : "",
           labelName: labelLineName ? labelLineName.value : "",
           addDoseToLabel: addDoseToLabelEl ? !!addDoseToLabelEl.checked : false,
           addDoseUserSet: addDoseUserSet,
@@ -2881,10 +2899,18 @@
           fillSizeSelect(findPeptide(saved.peptideId), saved.vialSize || "");
           if (saved.peptideMg != null) syncSizeToTypedMg();
         }
-        if (labelLineName && saved.labelName) {
+        if (peptideNameEl) {
+          if (Object.prototype.hasOwnProperty.call(saved, "peptideName")) {
+            peptideNameEl.value = saved.peptideName || "";
+          } else {
+            var loadPep = findPeptide(peptideSelect.value);
+            if (loadPep) peptideNameEl.value = loadPep.name;
+            else if (saved.labelName && saved.labelName !== "Peptide") peptideNameEl.value = saved.labelName;
+          }
+        }
+        if (labelLineName && saved.labelName && saved.labelName !== defaultLabelName()) {
           labelLineName.value = saved.labelName;
-          var savedPep = findPeptide(saved.peptideId || (peptideSelect && peptideSelect.value));
-          if (!savedPep || saved.labelName !== savedPep.name) labelDirty.name = true;
+          labelDirty.name = true;
         }
         if (addDoseToLabelEl && saved.addDoseUserSet) {
           addDoseUserSet = true;
@@ -2895,8 +2921,14 @@
       peptideSelect.addEventListener("change", function () {
         var pep = findPeptide(peptideSelect.value);
         fillSizeSelect(pep, "");
+        if (pep && peptideNameEl) peptideNameEl.value = pep.name;
         render();
       });
+      if (peptideNameEl) {
+        peptideNameEl.addEventListener("input", function () {
+          render();
+        });
+      }
       vialSizeSelect.addEventListener("change", function () {
         var val = vialSizeSelect.value;
         if (val && val !== "other") peptideEl.value = val;
@@ -3050,7 +3082,8 @@
         isNearWholeMark: isNearWholeMark,
         describeWaterOption: describeWaterOption,
         waterOptionNotes: waterOptionNotes,
-        startOver: startOver
+        startOver: startOver,
+        resolveLabelName: resolveLabelName
       };
 
       (function setupInstallAndWorker() {

@@ -28,7 +28,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - A “Choosing a pen” section with Aaron’s Research Pen V4 and V4 Plastique recommendations, including a simple comparison
 - A plain-English guide to using a 0.22 micron syringe filter (optional but recommended) when moving mixed peptide into a pen cartridge, plus Aaron’s Amazon picks for transfer supplies
 - A storage tip to keep mixed peptides in the fridge and out of light
-- A “Label your vial or pen” section with a clearly marked example label, plus a live printed-style “Your label” preview that fills from the peptide and vial drop-downs (and from numbers you type yourself), an optional dose-conversion line, an Edit label panel, and Copy label text
+- A “Label your vial or pen” section with a clearly marked example label, plus a live printed-style “Your label” preview that fills from the peptide and vial drop-downs (and from numbers you type yourself), an optional peptide name field so the label does not have to say “Peptide,” an optional dose-conversion line, an Edit label panel, and Copy label text
 - “What you need” checklists for mixing and for cartridge transfer, with links into a “Where to buy” section
 - Example U.S. purchase links for syringe sizes and common supplies (suggestions, not endorsements)
 - A reassuring FAQ for common first-time worries
@@ -48,7 +48,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 
 There is also a “Show me an example” link that fills in **10 mg + 2 mL of water, 250 mcg dose**. That example is only there so you can see the math. It is not a dose for you.
 
-You can optionally pick a peptide and a common vial size first. That only fills the milligram box in step 1.
+You can optionally pick a peptide and a common vial size first. That only fills the milligram box in step 1. There is also an optional **Peptide name** box for the name on your label, which is useful when you type the numbers yourself.
 
 ## How to install this app
 
