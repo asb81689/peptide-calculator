@@ -34,6 +34,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - A reassuring FAQ for common first-time worries
 - Light and dark mode
 - Last inputs and checklist ticks saved in `localStorage`
+- A clearly visible **Start over** button at the top of the calculator that clears the numbers, drop-downs, results, and label so you can begin again (for example, after typing your own amounts and then wanting to use the drop-downs)
 - Installable as an app (PWA), with a Home Screen icon and offline use after the first visit
 - No build step and no external dependencies — just open the file, or visit the live site to install it
 
@@ -43,6 +44,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 2. Choose **I’ll use a syringe** or **I’ll use a pen**.
 3. Enter the milligrams on the vial label, how many milliliters of water you are adding, and your desired dose (the amount you want in each shot).
 4. Read the big answer. For a syringe, draw to that numbered line. For a pen, dial that many units.
+5. If you want to throw out what you entered and start from the drop-downs (or from a blank form), tap **Start over**.
 
 There is also a “Show me an example” link that fills in **10 mg + 2 mL of water, 250 mcg dose**. That example is only there so you can see the math. It is not a dose for you.
 

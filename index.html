@@ -232,6 +232,30 @@
       margin: 0 0 8px;
       letter-spacing: -0.02em;
     }
+    .calc-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 8px;
+    }
+    .calc-heading-row h2 { margin: 0; }
+    .secondary-btn {
+      appearance: none;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--line-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .secondary-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .secondary-btn:focus { outline: none; box-shadow: 0 0 0 4px var(--accent-dim); }
     h3 { font-size: 1.15rem; margin: 0 0 8px; }
     .section-intro { margin: 0 0 18px; color: var(--text-soft); }
 
@@ -1100,8 +1124,11 @@
     </nav>
 
     <section class="card" id="calculator" aria-labelledby="calc-heading">
-      <h2 id="calc-heading">Your three steps</h2>
-      <p class="section-intro">Fill in the three boxes below. Your answer will appear in big type, like “Draw to the 25 line.” There is no rush.</p>
+      <div class="calc-heading-row">
+        <h2 id="calc-heading">Your three steps</h2>
+        <button type="button" class="secondary-btn" id="startOverBtn">Start over</button>
+      </div>
+      <p class="section-intro">Fill in the three boxes below. Your answer will appear in big type, like “Draw to the 25 line.” There is no rush. If you typed your own numbers and want to use the drop-downs instead, tap <strong>Start over</strong>.</p>
 
       <p class="field-label" id="device-label">How will you take this dose?</p>
       <div class="seg" role="group" aria-labelledby="device-label">
@@ -1908,6 +1935,7 @@
       const syringeStep = document.getElementById("syringeStep");
       const syringeChoices = document.querySelectorAll(".choice");
       const exampleBtn = document.getElementById("exampleBtn");
+      const startOverBtn = document.getElementById("startOverBtn");
       const answerCard = document.getElementById("answerCard");
       const syringeVisual = document.getElementById("syringeVisual");
       const marksEl = document.getElementById("marks");
@@ -2639,6 +2667,49 @@
         paintPrintedLabel();
       }
 
+      function startOver() {
+        peptideSelect.value = "";
+        fillSizeSelect(null);
+        peptideEl.value = "";
+        waterEl.value = "";
+        doseEl.value = "";
+        setDoseUnit("mcg");
+        setDevice("syringe");
+        setSyringe(100);
+
+        labelDirty = { name: false, size: false, strength: false, filled: false, dose: false };
+        addDoseUserSet = false;
+        if (addDoseToLabelEl) addDoseToLabelEl.checked = false;
+        ["labelLineName", "labelLineSize", "labelLineStrength", "labelLineFilled", "labelLineDose"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        if (labelCopyFallback) labelCopyFallback.hidden = true;
+        if (copyLabelStatus) {
+          copyLabelStatus.hidden = true;
+          copyLabelStatus.textContent = "";
+        }
+        var editPanel = document.getElementById("labelEditPanel");
+        if (editPanel) editPanel.open = false;
+        var doseWarn = document.getElementById("doseEntryWarn");
+        if (doseWarn) {
+          doseWarn.hidden = true;
+          doseWarn.innerHTML = "";
+        }
+        var bacWarn = document.getElementById("bacMinWarn");
+        if (bacWarn) {
+          bacWarn.hidden = true;
+          bacWarn.textContent = "";
+        }
+
+        try { localStorage.removeItem("peptide-calculator-v1"); } catch (e) {}
+        render();
+
+        var calc = document.getElementById("calculator");
+        if (calc && calc.scrollIntoView) calc.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (peptideSelect) peptideSelect.focus();
+      }
+
       function resetLabelToCalculator() {
         labelDirty = { name: false, size: false, strength: false, filled: false, dose: false };
         addDoseUserSet = false;
@@ -2855,6 +2926,8 @@
         save();
       });
 
+      if (startOverBtn) startOverBtn.addEventListener("click", startOver);
+
       exampleBtn.addEventListener("click", function () {
         peptideEl.value = "10";
         waterEl.value = "2";
@@ -2976,7 +3049,8 @@
         minWaterMl: minWaterMl,
         isNearWholeMark: isNearWholeMark,
         describeWaterOption: describeWaterOption,
-        waterOptionNotes: waterOptionNotes
+        waterOptionNotes: waterOptionNotes,
+        startOver: startOver
       };
 
       (function setupInstallAndWorker() {
