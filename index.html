@@ -257,6 +257,28 @@
     }
 
     .preset-pair { display: grid; gap: 14px; }
+    .type-own-link {
+      appearance: none;
+      display: inline;
+      border: 0;
+      background: none;
+      padding: 0;
+      margin: 8px 0 0;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .type-own-link:hover { color: var(--accent-hover); }
+    .type-own-link:focus {
+      outline: none;
+      border-radius: 4px;
+      box-shadow: 0 0 0 4px var(--accent-dim);
+    }
+
     @media (min-width: 700px) {
       .preset-pair { grid-template-columns: 1fr 1fr; align-items: end; gap: 16px; }
     }
@@ -780,7 +802,7 @@
       border-radius: 8px;
       box-shadow: 0 1px 0 #e8e8e8, 0 8px 16px rgba(0,0,0,.10);
       padding: 14px 16px 12px;
-      width: min(100%, 260px);
+      width: min(100%, 300px);
       font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
       font-variant-numeric: tabular-nums;
       font-size: 1.08rem;
@@ -799,7 +821,6 @@
       font-weight: 700;
       border-radius: 12px;
       padding: 10px 14px;
-      min-height: 48px;
       cursor: pointer;
     }
     .copy-label-btn:hover { border-color: var(--accent); }
@@ -810,34 +831,72 @@
       font-weight: 800;
       font-size: 1.05rem;
     }
+    .dose-on-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0 0;
+      font-weight: 650;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .dose-on-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      flex: none;
+    }
+    .label-edit-panel { margin-top: 14px; }
+    .label-edit-panel > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      width: fit-content;
+      list-style: none;
+    }
+    .label-edit-panel > summary::-webkit-details-marker { display: none; }
+    .label-edit-panel > summary::marker { content: ""; }
+    .label-edit-panel > summary::before {
+      content: "▸";
+      color: var(--accent);
+      font-size: 0.9em;
+    }
+    .label-edit-panel[open] > summary::before { content: "▾"; }
+    .label-edit-panel > summary:hover { border-color: var(--accent); }
+    .label-edit-panel > summary:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px var(--accent-dim);
+    }
     .label-editor {
-      width: min(100%, 400px);
+      margin-top: 12px;
       display: grid;
       gap: 10px;
-      padding: 14px 16px 14px;
+      max-width: 400px;
     }
     .label-editor .label-field label {
       margin-bottom: 4px;
-      font-size: 0.95rem;
-      color: #444;
+      font-size: 0.98rem;
     }
     .label-editor input[type="text"],
     .label-editor textarea {
       width: 100%;
-      min-height: 52px;
-      border-radius: 10px;
-      border: 2px solid #ddd;
-      background: #fff;
-      color: #111;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: var(--bg-input);
+      color: var(--text);
       font: inherit;
-      font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
-      font-variant-numeric: tabular-nums;
-      font-size: 1.12rem;
-      padding: 8px 10px;
-    }
-    .label-editor #labelLineName {
-      font-weight: 800;
-      font-size: 1.22rem;
+      font-size: 1.1rem;
+      padding: 8px 12px;
     }
     .label-editor textarea {
       resize: vertical;
@@ -850,21 +909,7 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 4px var(--accent-dim);
     }
-    .dose-on-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 12px 0 0;
-      font-weight: 650;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .dose-on-label input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      margin-top: 3px;
-      flex: none;
-    }
+    .label-editor .copy-label-btn { justify-self: start; }
     #labelCopyFallback {
       width: min(100%, 400px);
       min-height: 96px;
@@ -943,7 +988,7 @@
           <div>
             <label class="field-label" for="peptideSelect">Peptide</label>
             <select id="peptideSelect" aria-describedby="preset-help">
-              <option value="">I’ll type the milligrams myself</option>
+              <option value="">Choose a peptide</option>
             </select>
           </div>
           <div>
@@ -953,6 +998,7 @@
             </select>
           </div>
         </div>
+        <button type="button" class="type-own-link" id="typeOwnVialBtn">Or type your own vial size</button>
         <p class="help" id="preset-help">This only fills in how many milligrams are in the vial. It is not a dose recommendation. You can still type any number in step 1.</p>
       </div>
 
@@ -1084,41 +1130,45 @@
 
       <div class="your-label-block" id="yourLabelBlock" data-feature="your-label">
         <h3>Your label</h3>
-        <p class="help" style="margin-bottom:0">This is built from the peptide, vial size, water, and dose you entered above. You can type or edit any line, even if you did not use the drop-downs. See <a class="buy-link" href="#labeling">Label your vial or pen</a>.</p>
-        <div class="printed-label label-editor" id="printedLabel">
-          <div class="label-field">
-            <label class="field-label" for="labelLineName">Name</label>
-            <input id="labelLineName" type="text" maxlength="40" placeholder="Peptide" autocomplete="off" />
-          </div>
-          <div class="label-field">
-            <label class="field-label" for="labelLineSize">Vial size</label>
-            <input id="labelLineSize" type="text" maxlength="40" placeholder="__mg Vial" autocomplete="off" />
-          </div>
-          <div class="label-field">
-            <label class="field-label" for="labelLineStrength">Strength</label>
-            <textarea id="labelLineStrength" rows="2" maxlength="80" placeholder="__ units = 1mg" autocomplete="off"></textarea>
-          </div>
-          <div class="label-field">
-            <label class="field-label" for="labelLineFilled">Filled date</label>
-            <input id="labelLineFilled" type="text" maxlength="40" placeholder="Filled: xx/xx/xx" autocomplete="off" />
-          </div>
-          <div class="label-field" id="labelDoseField" hidden>
-            <label class="field-label" for="labelLineDose">Dose</label>
-            <input id="labelLineDose" type="text" maxlength="60" placeholder="Dose: 250mcg = 5 units" autocomplete="off" />
-          </div>
+        <p class="help" style="margin-bottom:0">This is built from what you entered above. You can copy it and print it, or write it by hand. See <a class="buy-link" href="#labeling">Label your vial or pen</a>.</p>
+        <div class="printed-label-row">
+          <div class="printed-label" id="printedLabel"></div>
+          <button type="button" class="copy-label-btn" id="copyLabelBtn">Copy label text</button>
         </div>
+        <p class="help">Tap Copy, open your label maker app (like NIIMBOT), tap the text box, and choose Paste.</p>
+        <p class="help" id="copyLabelStatus" hidden aria-live="polite"></p>
+        <textarea id="labelCopyFallback" hidden readonly rows="6" aria-label="Label text to copy"></textarea>
         <label class="dose-on-label" for="addDoseToLabel">
           <input type="checkbox" id="addDoseToLabel" />
           <span>Add my dose to the label</span>
         </label>
         <p class="help">This line only converts the numbers you already entered in step 3. It is not a dose recommendation and not medical advice.</p>
-        <div class="printed-label-row">
-          <button type="button" class="copy-label-btn" id="copyLabelBtn">Copy label text</button>
-          <button type="button" class="copy-label-btn" id="resetLabelBtn">Reset to calculator values</button>
-        </div>
-        <p class="help">Tap Copy, open your label maker app (like NIIMBOT), tap the text box, and choose Paste.</p>
-        <p class="help" id="copyLabelStatus" hidden aria-live="polite"></p>
-        <textarea id="labelCopyFallback" hidden readonly rows="6" aria-label="Label text to copy"></textarea>
+        <details class="label-edit-panel" id="labelEditPanel">
+          <summary>Edit label</summary>
+          <div class="label-editor">
+            <div class="label-field">
+              <label class="field-label" for="labelLineName">Name</label>
+              <input id="labelLineName" type="text" maxlength="40" placeholder="Peptide" autocomplete="off" />
+            </div>
+            <div class="label-field">
+              <label class="field-label" for="labelLineSize">Vial size</label>
+              <input id="labelLineSize" type="text" maxlength="40" placeholder="__mg Vial" autocomplete="off" />
+            </div>
+            <div class="label-field">
+              <label class="field-label" for="labelLineStrength">Strength</label>
+              <textarea id="labelLineStrength" rows="2" maxlength="80" placeholder="__ units = 1mg" autocomplete="off"></textarea>
+            </div>
+            <div class="label-field">
+              <label class="field-label" for="labelLineFilled">Filled date</label>
+              <input id="labelLineFilled" type="text" maxlength="40" placeholder="Filled: xx/xx/xx" autocomplete="off" />
+            </div>
+            <div class="label-field" id="labelDoseField" hidden>
+              <label class="field-label" for="labelLineDose">Dose</label>
+              <input id="labelLineDose" type="text" maxlength="60" placeholder="Dose: 250mcg = 5 units" autocomplete="off" />
+            </div>
+            <button type="button" class="copy-label-btn" id="resetLabelBtn">Reset to calculator values</button>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1769,7 +1819,7 @@
         { id: "bpc-157", name: "BPC-157", category: "healing", sizes: [5, 10] },
         { id: "bpc-tb", name: "BPC-157 / TB-500 blend", category: "healing", sizes: [10, 20] },
         { id: "glow", name: "GLOW blend (BPC-157 / TB-500 / GHK-Cu)", category: "healing", sizes: [70] },
-        { id: "kpv", name: "KPV", category: "healing", sizes: [5, 10] },
+        { id: "kpv", name: "KPV", category: "healing", sizes: [5, 10, 30, 50] },
         { id: "larazotide", name: "Larazotide", category: "healing", sizes: [5, 10] },
         { id: "tb-500", name: "TB-500 (Thymosin Beta-4)", category: "healing", sizes: [2, 5, 10] },
         { id: "vip", name: "VIP", category: "healing", sizes: [2, 5, 10] },
@@ -1887,7 +1937,7 @@
         peptideSelect.innerHTML = "";
         var first = document.createElement("option");
         first.value = "";
-        first.textContent = "I’ll type the milligrams myself";
+        first.textContent = "Choose a peptide";
         peptideSelect.appendChild(first);
         PEPTIDE_CATEGORIES.forEach(function (cat) {
           var items = PEPTIDES.filter(function (p) { return p.category === cat.id; })
@@ -2265,30 +2315,46 @@
         if (show && label) setLabelField(labelLineDose, label.doseLine || "", "dose");
       }
 
-      function currentLabelText() {
-        var parts = [
-          (labelLineName && labelLineName.value.trim()) || "Peptide",
-          labelLineSize ? labelLineSize.value.trim() : "",
-          labelLineStrength ? labelLineStrength.value.trim() : "",
-          labelLineFilled ? labelLineFilled.value.trim() : ""
-        ];
-        if (addDoseToLabelEl && addDoseToLabelEl.checked && labelLineDose) {
-          var doseLine = labelLineDose.value.trim();
-          if (doseLine) parts.push(doseLine);
+      function currentLabelLines() {
+        var lines = [(labelLineName && labelLineName.value.trim()) || "Peptide"];
+        if (labelLineSize && labelLineSize.value.trim()) lines.push(labelLineSize.value.trim());
+        if (labelLineStrength && labelLineStrength.value.trim()) {
+          labelLineStrength.value.trim().split("\n").forEach(function (line) {
+            if (line.trim()) lines.push(line.trim());
+          });
         }
-        return parts.filter(function (part, idx) {
-          return idx === 0 || part;
-        }).join("\n");
+        if (labelLineFilled && labelLineFilled.value.trim()) lines.push(labelLineFilled.value.trim());
+        if (addDoseToLabelEl && addDoseToLabelEl.checked && labelLineDose && labelLineDose.value.trim()) {
+          lines.push(labelLineDose.value.trim());
+        }
+        return lines;
+      }
+
+      function currentLabelText() {
+        return currentLabelLines().join("\n");
+      }
+
+      function paintPrintedLabel() {
+        if (!printedLabelEl) return;
+        printedLabelEl.className = "printed-label";
+        printedLabelEl.innerHTML = "";
+        currentLabelLines().forEach(function (line, idx) {
+          var div = document.createElement("div");
+          if (idx === 0) div.className = "pl-name";
+          div.textContent = line;
+          printedLabelEl.appendChild(div);
+        });
       }
 
       function updateYourLabel(peptide, water, dose) {
-        if (!labelLineName && !labelLineSize) return;
+        if (!printedLabelEl && !labelLineName) return;
         var label = calculatorLabel(peptide, water, dose);
         setLabelField(labelLineName, label.name, "name");
         setLabelField(labelLineSize, label.sizeLine, "size");
         setLabelField(labelLineStrength, label.strengthLines.join("\n"), "strength");
         setLabelField(labelLineFilled, label.filledLine, "filled");
         syncDoseLineVisibility(label);
+        paintPrintedLabel();
       }
 
       function resetLabelToCalculator() {
@@ -2483,6 +2549,14 @@
         if (val === "other") peptideEl.focus();
         render();
       });
+      if (typeOwnVialBtn) {
+        typeOwnVialBtn.addEventListener("click", function () {
+          peptideSelect.value = "";
+          fillSizeSelect(null);
+          peptideEl.focus();
+          render();
+        });
+      }
 
       unitMcg.addEventListener("click", function () { setDoseUnit("mcg"); render(); });
       unitMg.addEventListener("click", function () { setDoseUnit("mg"); render(); });
@@ -2513,6 +2587,7 @@
       function markLabelDirty(key) {
         return function () {
           labelDirty[key] = true;
+          paintPrintedLabel();
           save();
         };
       }

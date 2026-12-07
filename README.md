@@ -27,7 +27,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - A “Choosing a pen” section with Aaron’s Research Pen V4 and V4 Plastique recommendations, including a simple comparison
 - A plain-English guide to using a 0.22 micron syringe filter (optional but recommended), plus Aaron’s Amazon picks for transfer supplies
 - A storage tip to keep mixed peptides in the fridge and out of light
-- A “Label your vial or pen” section with a clearly marked example label, plus a live, editable “Your label” that fills from the peptide and vial drop-downs (and from numbers you type yourself), an optional dose-conversion line, a Reset button, and Copy label text
+- A “Label your vial or pen” section with a clearly marked example label, plus a live printed-style “Your label” preview that fills from the peptide and vial drop-downs (and from numbers you type yourself), an optional dose-conversion line, an Edit label panel, and Copy label text
 - “What you need” checklists for mixing and for cartridge transfer, with links into a “Where to buy” section
 - Example U.S. purchase links for syringe sizes and common supplies (suggestions, not endorsements)
 - A reassuring FAQ for common first-time worries
