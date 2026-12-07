@@ -104,22 +104,22 @@ This is a generic parts list, not a recommendation of any brand. The page’s **
 
 The links below were live U.S. product pages on **Sunday, December 6, 2026, Pacific time**. Prices change. These are suggestions, not endorsements, and not the only places to shop. Check with a pharmacist before you buy. Some pharmacies keep syringes and needles behind the counter, and some states ask for an ID or a prescription. In California, adults 18 and older can usually buy syringes without a prescription.
 
-All of the insulin syringes listed here are **EasyTouch U-100, 31-gauge, 5/16 inch (8 mm) needles, boxes of 100**.
+The main insulin-syringe links below are **SureComfort U-100, boxes of 100**, on Amazon (sold by EXPRESSMED, shipped by Amazon). EasyTouch 31-gauge × 5/16 inch (8 mm) boxes of 100 were not in stock on Amazon at the time of this check. The 0.3 mL size is 31G × 5/16 inch (8 mm). The 0.5 mL size is 31G × 1/4 inch (6 mm), because the 8 mm 0.5 mL listing was out of stock. The 1 mL size is 30G × 5/16 inch (8 mm), because 31G 1 mL boxes were out of stock. A 30-gauge needle is a little thicker than 31-gauge. EasyTouch 31G × 5/16 inch (8 mm) boxes are still listed under other stores.
 
 ### 1 mL syringe (numbers go up to 100)
 
-- [EasyTouch 1 mL, HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-1cc-5-16-100ct) (in stock; free shipping may be available — check the cart)
-- [EasyTouch 1 mL, Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831165-BX100) (one-time box, in stock)
+- [SureComfort 30G × 5/16" (8 mm), 1 mL, box of 100, Amazon, $18.95](https://www.amazon.com/dp/B0F75YDF17) (in stock; sold by EXPRESSMED, shipped by Amazon)
+- Other stores: [EasyTouch 31G × 5/16", HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-1cc-5-16-100ct) · [Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831165-BX100)
 
 ### 0.5 mL syringe (numbers go up to 50)
 
-- [EasyTouch 0.5 mL, HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-5cc-5-16-100ct) (in stock)
-- [EasyTouch 0.5 mL, Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831565-BX100) (one-time box, in stock)
+- [SureComfort 31G × 1/4" (6 mm), 0.5 mL, box of 100, Amazon, $18.99](https://www.amazon.com/dp/B0DVB6V5R7) (in stock; sold by EXPRESSMED, shipped by Amazon)
+- Other stores: [EasyTouch 31G × 5/16", HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-5cc-5-16-100ct) · [Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831565-BX100)
 
 ### 0.3 mL syringe (numbers go up to 30)
 
-- [EasyTouch 0.3 mL, HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-3cc-5-16-100ct) (in stock)
-- [EasyTouch 0.3 mL, Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831365-BX100) (one-time box, in stock)
+- [SureComfort 31G × 5/16" (8 mm), 0.3 mL, box of 100, Amazon, $18.99](https://www.amazon.com/dp/B004Q78XNY) (in stock; sold by EXPRESSMED, shipped by Amazon)
+- Other stores: [EasyTouch 31G × 5/16", HealthWarehouse, $18.54](https://www.healthwarehouse.com/easytouch-insulin-syringe-31-gauge-3cc-5-16-100ct) · [Carewell, $24.02](https://www.carewell.com/product/easy-touch-u-100-insulin-syringes-short-needle-31-gauge/?sku=831365-BX100)
 
 ### Other supplies
 
