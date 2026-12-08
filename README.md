@@ -35,6 +35,7 @@ Live demo: https://asb81689.github.io/peptide-calculator/
 - Light and dark mode
 - Last inputs and checklist ticks saved in `localStorage`
 - A clearly visible **Start over** button at the top of the calculator that clears the numbers, drop-downs, results, and label so you can begin again (for example, after typing your own amounts and then wanting to use the drop-downs)
+- A **Beginner / Advanced** switch at the top of the calculator. Beginner is the full step-by-step page. Advanced shows just the inputs, the big answer, the details, and the label, with the “How much BAC water?” table tucked into a collapsed row. Your choice is remembered, and Start over does not change it
 - Installable as an app (PWA), with a Home Screen icon and offline use after the first visit
 - No build step and no external dependencies — just open the file, or visit the live site to install it
 

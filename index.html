@@ -1082,9 +1082,73 @@
       .details-grid { grid-template-columns: 1fr; }
       .syringe { min-width: 440px; }
     }
+
+    /* Beginner / Advanced view. Beginner is the default and is unchanged.
+       Advanced hides elements marked adv-hide with CSS only; no markup is duplicated. */
+    .level-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      margin: 0 0 14px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: var(--bg-soft);
+    }
+    .level-toggle button {
+      appearance: none;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text);
+      border-radius: 12px;
+      min-height: 48px;
+      padding: 8px 12px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .level-toggle button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .level-toggle button:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--accent-dim); }
+    .advanced-note { display: none; }
+
+    .bac-details > summary { list-style: none; cursor: default; }
+    .bac-details > summary::-webkit-details-marker { display: none; }
+
+    body.mode-advanced .adv-hide { display: none !important; }
+    body.mode-advanced .advanced-note {
+      display: block;
+      margin: -4px 0 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    body.mode-advanced .step { padding: 14px 14px 14px; margin-bottom: 10px; }
+    body.mode-advanced .bac-helper { padding: 10px 14px; }
+    body.mode-advanced .bac-details > summary {
+      cursor: pointer;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+    }
+    body.mode-advanced .bac-details > summary::before {
+      content: "▸";
+      color: var(--accent);
+      font-size: 1rem;
+    }
+    body.mode-advanced .bac-details[open] > summary::before { content: "▾"; }
+    body.mode-advanced .bac-details[open] > summary { margin-bottom: 8px; }
   </style>
 </head>
 <body>
+  <script>
+    /* Apply the saved Beginner / Advanced choice before the page paints, so Advanced users don't see a flash of the teaching text. */
+    try { if (localStorage.getItem("peptide-calculator-level-v1") === "advanced") document.body.classList.add("mode-advanced"); } catch (e) {}
+  </script>
   <a class="skip" href="#calculator">Skip to the calculator</a>
   <div class="wrap">
     <header class="app-header">
@@ -1127,20 +1191,25 @@
     </nav>
 
     <section class="card" id="calculator" aria-labelledby="calc-heading">
+      <div class="level-toggle" role="group" aria-label="Calculator view">
+        <button type="button" id="levelBeginner" aria-pressed="true">Beginner</button>
+        <button type="button" id="levelAdvanced" aria-pressed="false">Advanced</button>
+      </div>
+      <p class="advanced-note" id="advancedNote">This is not a dose recommendation.</p>
       <div class="calc-heading-row">
         <h2 id="calc-heading">Your three steps</h2>
         <button type="button" class="secondary-btn" id="startOverBtn">Start over</button>
       </div>
-      <p class="section-intro">Fill in the three boxes below. Your answer will appear in big type, like “Draw to the 25 line.” There is no rush. If you typed your own numbers and want to use the drop-downs instead, tap <strong>Start over</strong>.</p>
+      <p class="section-intro adv-hide">Fill in the three boxes below. Your answer will appear in big type, like “Draw to the 25 line.” There is no rush. If you typed your own numbers and want to use the drop-downs instead, tap <strong>Start over</strong>.</p>
 
-      <p class="field-label" id="device-label">How will you take this dose?</p>
-      <div class="seg" role="group" aria-labelledby="device-label">
+      <p class="field-label adv-hide" id="device-label">How will you take this dose?</p>
+      <div class="seg adv-hide" role="group" aria-labelledby="device-label">
         <button type="button" id="modeSyringe" aria-pressed="true">I’ll use a syringe<small>The one with numbered lines</small></button>
         <button type="button" id="modePen" aria-pressed="false">I’ll use a pen<small>A reusable insulin-style pen</small></button>
       </div>
 
       <div class="field" style="margin-bottom:16px" data-feature="peptide-vial-dropdowns">
-        <p class="field-label" id="preset-heading">Optional: start with a common vial size</p>
+        <p class="field-label adv-hide" id="preset-heading">Optional: start with a common vial size</p>
         <div class="preset-pair">
           <div>
             <label class="field-label" for="peptideSelect">Peptide</label>
@@ -1159,26 +1228,27 @@
         <div class="peptide-name-field">
           <label class="field-label" for="peptideName">Peptide name (optional)</label>
           <input id="peptideName" type="text" maxlength="40" placeholder="For example, Tirz" autocomplete="off" />
-          <p class="help">This is the name that appears on your label. Choosing a peptide above fills it in, and you can still change it. If you leave it blank, the label will say Peptide.</p>
+          <p class="help adv-hide">This is the name that appears on your label. Choosing a peptide above fills it in, and you can still change it. If you leave it blank, the label will say Peptide.</p>
         </div>
-        <p class="help" id="preset-help">This only fills in how many milligrams are in the vial. It is not a dose recommendation. You can still type any number in step 1.</p>
+        <p class="help adv-hide" id="preset-help">This only fills in how many milligrams are in the vial. It is not a dose recommendation. You can still type any number in step 1.</p>
       </div>
 
       <div class="step">
         <div class="step-kicker"><span class="step-num">1</span> Enter the vial size</div>
         <label class="field-label" for="peptideMg">How many milligrams (mg) are on the vial label?</label>
         <input id="peptideMg" type="number" inputmode="decimal" min="0" step="any" placeholder="For example, 10" />
-        <p class="help">Look at the vial. The label should say how much powder is inside, in milligrams. A milligram is a tiny unit of weight. If the number is hard to read, use good light or ask someone to look with you.</p>
+        <p class="help adv-hide">Look at the vial. The label should say how much powder is inside, in milligrams. A milligram is a tiny unit of weight. If the number is hard to read, use good light or ask someone to look with you.</p>
       </div>
 
       <div class="step">
         <div class="step-kicker"><span class="step-num">2</span> Enter the water</div>
         <label class="field-label" for="waterMl">How much water are you adding, in milliliters (mL)?</label>
         <input id="waterMl" type="number" inputmode="decimal" min="0" step="any" placeholder="For example, 2" />
-        <p class="help">“Water” here means bacteriostatic water: sterile water with a small amount of preservative, so the mixed vial can be kept in the fridge. Enter the amount you actually put in, not an amount from this page. A milliliter (mL) is a small measure of liquid — 1 mL is the same as 1 cc.</p>
+        <p class="help adv-hide">“Water” here means bacteriostatic water: sterile water with a small amount of preservative, so the mixed vial can be kept in the fridge. Enter the amount you actually put in, not an amount from this page. A milliliter (mL) is a small measure of liquid — 1 mL is the same as 1 cc.</p>
         <div class="bac-helper" id="bacWaterHelper" hidden>
-          <p class="bac-helper-title">How much BAC water?</p>
-          <p class="help">If you already know how much water you are adding, type it above. The table below only shows how the numbers change at a few common amounts. It is not a recommendation of how much water to use, and it does not choose a dose.</p>
+          <details class="bac-details" id="bacDetails" open>
+          <summary class="bac-helper-title">How much BAC water?</summary>
+          <p class="help adv-hide">If you already know how much water you are adding, type it above. The table below only shows how the numbers change at a few common amounts. It is not a recommendation of how much water to use, and it does not choose a dose.</p>
           <p class="help" id="bacMinNote" hidden></p>
           <div class="bac-table-wrap">
             <table class="bac-table" id="bacWaterTable">
@@ -1195,6 +1265,7 @@
               <tbody id="bacWaterBody"></tbody>
             </table>
           </div>
+          </details>
         </div>
         <div class="bac-min-warn" id="bacMinWarn" hidden role="status"></div>
       </div>
@@ -1202,7 +1273,7 @@
       <div class="step">
         <div class="step-kicker"><span class="step-num">3</span> Enter your desired dose</div>
         <label class="field-label" for="dose">What is your desired dose?</label>
-        <p class="help" style="margin-top:4px;margin-bottom:8px">The amount you want in each shot.</p>
+        <p class="help adv-hide" style="margin-top:4px;margin-bottom:8px">The amount you want in each shot.</p>
         <div class="dose-row">
           <input id="dose" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter your dose" />
           <div class="toggle" role="group" aria-label="Dose unit">
@@ -1210,7 +1281,7 @@
             <button type="button" id="unitMg" aria-pressed="false">mg</button>
           </div>
         </div>
-        <div class="dose-type-guide" id="doseTypeGuide">
+        <div class="dose-type-guide adv-hide" id="doseTypeGuide">
           <p class="guide-title">How to type it</p>
           <div class="dose-examples">
             <span class="ex ex-bad"><span class="ex-icon" aria-hidden="true">✗</span><span>Incorrect: .500</span></span>
@@ -1220,10 +1291,10 @@
           <p>Type whole numbers for mcg. 500 mcg is the same as 0.5 mg.</p>
         </div>
         <div class="dose-entry-warn" id="doseEntryWarn" hidden></div>
-        <p class="help"><strong>mcg</strong> means micrograms, a very small unit of weight. 1,000 mcg = 1 mg. Use the unit that matches your desired dose. If you are not sure of the dose, stop here and ask a doctor or pharmacist. This tool will not choose a dose for you.</p>
+        <p class="help adv-hide"><strong>mcg</strong> means micrograms, a very small unit of weight. 1,000 mcg = 1 mg. Use the unit that matches your desired dose. If you are not sure of the dose, stop here and ask a doctor or pharmacist. This tool will not choose a dose for you.</p>
       </div>
 
-      <div class="step" id="syringeStep">
+      <div class="step adv-hide" id="syringeStep">
         <p class="field-label" id="syringe-label">Which syringe are you using?</p>
         <p class="help" style="margin-bottom:10px">These are common U-100 insulin syringes. The numbers printed on them are called <strong>units</strong>. On every U-100 syringe, 100 units = 1 mL of liquid. A smaller syringe is just shorter — the meaning of each unit stays the same.</p>
         <div class="syringe-choices" role="group" aria-labelledby="syringe-label">
@@ -1242,7 +1313,7 @@
         </div>
       </div>
 
-      <button type="button" class="example-btn" id="exampleBtn">Show me an example, just so I can see how the math works</button>
+      <button type="button" class="example-btn adv-hide" id="exampleBtn">Show me an example, just so I can see how the math works</button>
     </section>
 
     <section class="answer" id="answerCard" aria-live="polite">
@@ -1253,8 +1324,8 @@
     </section>
 
     <section class="card" id="visualCard">
-      <h2 id="visualHeading">Your syringe</h2>
-      <div id="syringeBlock">
+      <h2 class="adv-hide" id="visualHeading">Your syringe</h2>
+      <div class="adv-hide" id="syringeBlock">
         <div class="syringe-meta">
           <div id="syringeCaption">1 mL syringe (numbers go up to 100)</div>
           <div class="fill-value" id="syringeFillLabel">—</div>
@@ -1275,7 +1346,7 @@
         </div>
         <p class="scale-caption" id="scaleCaption">The picture below shows how far to fill the syringe. The numbers are units.</p>
       </div>
-      <div id="penBlock" class="hidden">
+      <div id="penBlock" class="hidden adv-hide">
         <div class="pen-visual">
           <div class="pen" aria-hidden="true">
             <div class="pen-label">Dose window</div>
@@ -1287,17 +1358,17 @@
       </div>
 
       <h3 style="margin-top:18px">The details, if you want them</h3>
-      <p class="help" style="margin-bottom:10px">These numbers are just the math behind the big answer above.</p>
+      <p class="help adv-hide" style="margin-bottom:10px">These numbers are just the math behind the big answer above.</p>
       <div class="details-grid">
         <div class="stat">
           <div class="stat-label">How strong it is</div>
           <div class="stat-value" id="outConc">—</div>
-          <div class="stat-sub" id="outConcSub">Called concentration: milligrams in each milliliter</div>
+          <div class="stat-sub adv-hide" id="outConcSub">Called concentration: milligrams in each milliliter</div>
         </div>
         <div class="stat">
           <div class="stat-label">In each unit</div>
           <div class="stat-value" id="outPerUnit">—</div>
-          <div class="stat-sub">micrograms (mcg) in 1 unit on a U-100 syringe or pen</div>
+          <div class="stat-sub adv-hide">micrograms (mcg) in 1 unit on a U-100 syringe or pen</div>
         </div>
         <div class="stat">
           <div class="stat-label">Units to use</div>
@@ -1307,25 +1378,25 @@
         <div class="stat">
           <div class="stat-label">Doses in this vial</div>
           <div class="stat-value" id="outDoses">—</div>
-          <div class="stat-sub" id="outDosesSub">at the dose you entered</div>
+          <div class="stat-sub adv-hide" id="outDosesSub">at the dose you entered</div>
         </div>
       </div>
 
       <div class="your-label-block" id="yourLabelBlock" data-feature="your-label">
         <h3>Your label</h3>
-        <p class="help" style="margin-bottom:0">This is built from what you entered above. You can copy it and print it, or write it by hand. See <a class="buy-link" href="#labeling">Label your vial or pen</a>.</p>
+        <p class="help adv-hide" style="margin-bottom:0">This is built from what you entered above. You can copy it and print it, or write it by hand. See <a class="buy-link" href="#labeling">Label your vial or pen</a>.</p>
         <div class="printed-label-row">
           <div class="printed-label" id="printedLabel"></div>
           <button type="button" class="copy-label-btn" id="copyLabelBtn">Copy label text</button>
         </div>
-        <p class="help">Tap Copy, open your label maker app (like NIIMBOT), tap the text box, and choose Paste.</p>
+        <p class="help adv-hide">Tap Copy, open your label maker app (like NIIMBOT), tap the text box, and choose Paste.</p>
         <p class="help" id="copyLabelStatus" hidden aria-live="polite"></p>
         <textarea id="labelCopyFallback" hidden readonly rows="6" aria-label="Label text to copy"></textarea>
         <label class="dose-on-label" for="addDoseToLabel">
           <input type="checkbox" id="addDoseToLabel" />
           <span>Add my dose to the label</span>
         </label>
-        <p class="help">This line only converts the numbers you already entered in step 3. It is not a dose recommendation and not medical advice.</p>
+        <p class="help adv-hide">This line only converts the numbers you already entered in step 3. It is not a dose recommendation and not medical advice.</p>
         <details class="label-edit-panel" id="labelEditPanel">
           <summary>Edit label</summary>
           <div class="label-editor">
@@ -3067,6 +3138,37 @@
 
       fillPeptideSelect();
       fillSizeSelect(null);
+
+      /* Beginner / Advanced view. Stored under its own key so Start over never changes it. */
+      const LEVEL_KEY = "peptide-calculator-level-v1";
+      const bacDetails = document.getElementById("bacDetails");
+      const levelBeginnerBtn = document.getElementById("levelBeginner");
+      const levelAdvancedBtn = document.getElementById("levelAdvanced");
+
+      function isAdvanced() {
+        return document.body.classList.contains("mode-advanced");
+      }
+
+      function setLevel(level, persist) {
+        var advanced = level === "advanced";
+        document.body.classList.toggle("mode-advanced", advanced);
+        if (levelBeginnerBtn) levelBeginnerBtn.setAttribute("aria-pressed", advanced ? "false" : "true");
+        if (levelAdvancedBtn) levelAdvancedBtn.setAttribute("aria-pressed", advanced ? "true" : "false");
+        if (bacDetails) bacDetails.open = !advanced;
+        if (persist) {
+          try { localStorage.setItem(LEVEL_KEY, advanced ? "advanced" : "beginner"); } catch (e) {}
+        }
+      }
+
+      if (levelBeginnerBtn) levelBeginnerBtn.addEventListener("click", function () { setLevel("beginner", true); });
+      if (levelAdvancedBtn) levelAdvancedBtn.addEventListener("click", function () { setLevel("advanced", true); });
+      if (bacDetails) {
+        bacDetails.addEventListener("toggle", function () {
+          if (!isAdvanced() && !bacDetails.open) bacDetails.open = true;
+        });
+      }
+      setLevel(isAdvanced() ? "advanced" : "beginner", false);
+
       load();
       loadChecks();
       render();
