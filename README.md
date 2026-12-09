@@ -1,5 +1,7 @@
 # Peptide Mixing Helper
 
+*Built with Grok Bot*
+
 A calm, beginner-friendly calculator and walk-through for mixing a peptide vial (reconstitution) and measuring a dose on a U-100 insulin syringe or a standard U-100 pen.
 
 It uses large type, plain words, and a simple three-step flow: enter the vial size, enter the water, enter your desired dose. The answer is shown in big letters, like **“Draw to the 25 line on your syringe.”** or **“Dial your pen to 25 units.”**
